@@ -4,34 +4,93 @@ layout: default
 {%- comment -%}
 Home page. The bands (services, EDRM, Junto, testimonials, copy) mirror the live theme section for section so
 the original stylesheet renders them identically. As on live, the page's <h1> is the first heading of the copy.
-Ours: the hero (headline, lead line, two buttons and a one-line award mention; page.h1 / hero_lead / hero_award,
-with New-version overrides from _versions/new/index.html), the "Awards & Recognition" section (the award badge
-lived in a ribbon across the hero until Dec 2026) and the "Our Offices" band.
+Ours: the "Awards & Recognition" section, the "Our Offices" band, and the hero A/B test.
+
+HERO A/B TEST (docs/HERO-TEST.md). All four heroes (page.hero.a-d) are in the page; a script in the <head>
+(_includes/head.html) picks one per visitor before first paint and sets html[data-hero], and the .hv rules in
+_sass/_site.scss hide the other three (without JavaScript: b). Everything that belongs to some variants only
+carries .hv plus .hv-<letter> for each variant it shows in: the hero blocks, variant a's ribbon and brag line,
+variant d's service tabs, and the awards section (b, c, d; a carries the award in its ribbon).
 {%- endcomment -%}
+{%- assign hero = page.hero %}
+{%- assign aw = page.awards %}
 <div class="jumbotron"{% if page.header_image %} style="background-image: url({{ page.header_image | relative_url }})"{% endif %}>
   <div class="titlebg">
     {% include nav.html %}
     <div class="container">
-      {%- assign nv = page.versions.new %}
-      <div class="homeheadline text-center">
-        <div class="h1">{% if nv.h1 %}<span class="v-now">{{ page.h1 | default: site.tagline }}</span><span class="v-new">{{ nv.h1 }}</span>{% else %}{{ page.h1 | default: site.tagline }}{% endif %}</div>
-        {%- if page.hero_lead %}
-        <p class="home-hero-lead">{% if nv.hero_lead %}<span class="v-now">{{ page.hero_lead }}</span><span class="v-new">{{ nv.hero_lead }}</span>{% else %}{{ page.hero_lead }}{% endif %}</p>
-        {%- endif %}
+      {%- comment %} a: the original hero {% endcomment %}
+      <div class="hv hv-a">
+        <div class="homeheadline text-center"><div class="h1">{{ hero.a.headline }}</div></div>
+        <div class="home-hero-cta"><a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a></div>
       </div>
-      <div class="home-hero-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a>
-        <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+      {%- comment %} b: headline, lead, two buttons, award link {% endcomment %}
+      <div class="hv hv-b">
+        <div class="homeheadline text-center">
+          <div class="h1">{{ hero.b.headline }}</div>
+          <p class="home-hero-lead">{{ hero.b.lead }}</p>
+        </div>
+        <div class="home-hero-cta">
+          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a>
+          <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+        </div>
+        <p class="home-hero-award text-center"><a href="#awards">{{ hero.b.award }}</a></p>
       </div>
-      {%- if page.hero_award and page.awards %}
-      <p class="home-hero-award text-center"><a href="#awards">{{ page.hero_award }}</a></p>
-      {%- endif %}
+      {%- comment %} c: text on the left, the badge on the right {% endcomment %}
+      <div class="hv hv-c">
+        <div class="row home-hero-split">
+          <div class="col-md-8">
+            <div class="homeheadline">
+              <div class="h1">{{ hero.c.headline }}</div>
+              <p class="home-hero-lead">{{ hero.c.lead }}</p>
+            </div>
+            <div class="home-hero-cta">
+              <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a>
+              <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+            </div>
+          </div>
+          <div class="col-md-4 text-center home-hero-badge">
+            <a href="#awards"><img width="194" height="190" src="{{ aw.badge | relative_url }}" class="tli-badge-hero" alt="{{ aw.badge_alt }}" decoding="async"></a>
+            <p class="home-hero-award"><a href="#awards">{{ hero.c.award }}</a></p>
+          </div>
+        </div>
+      </div>
+      {%- comment %} d: evidence headline, one button; the services run along the bottom as tabs {% endcomment %}
+      <div class="hv hv-d">
+        <div class="homeheadline text-center">
+          <div class="h1">{{ hero.d.headline }}</div>
+          <p class="home-hero-lead">{{ hero.d.lead }}</p>
+        </div>
+        <div class="home-hero-cta"><a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a></div>
+      </div>
     </div>
+    <nav class="section-tabs hv hv-d" aria-label="Our services">
+      <div class="container">
+        <ul>
+          {%- for svc in site.data.services %}
+          <li><a href="{{ svc.url | relative_url }}">{{ svc.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </nav>
   </div>
 </div>
 
 <section class="services-section" id="services">
   <div class="container">
+    {%- comment %} a: the award ribbon and badge across the bottom of the hero, then the brag line {% endcomment %}
+    <div class="row ribbon-offset hv hv-a">
+      <div class="col-lg-9 col-lg-offset-1 col-md-6 col-sm-6 col-sm-offset-0">
+        <img width="194" height="190" src="{{ aw.badge | relative_url }}" class="tli-badge" alt="{{ aw.badge_alt }}" decoding="async">
+        <div class="ribbon">
+          <div class="ribbon-stitches-top"></div>
+          <strong class="ribbon-content"><div class="h2">{{ hero.a.ribbon }}</div></strong>
+          <div class="ribbon-stitches-bottom"></div>
+        </div>
+      </div>
+    </div>
+    <div id="humble-brag" class="row humble-brag component hv hv-a">
+      <div class="col-sm-12 text-center"><div class="h4">{{ hero.a.brag }}</div></div>
+    </div>
     <div class="home-services">
       {%- for svc in site.data.services %}
       {% include components/service-card.html service=svc %}
@@ -43,7 +102,7 @@ lived in a ribbon across the hero until Dec 2026) and the "Our Offices" band.
 {% include components/edrm.html %}
 {% include components/junto.html %}
 {% include components/testimonials.html %}
-{% if page.awards %}{% include components/awards.html awards=page.awards %}{% endif %}
+{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d" %}
 {% include components/offices.html %}
 
 <section class="content home-copy">

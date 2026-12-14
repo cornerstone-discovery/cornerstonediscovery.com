@@ -9,7 +9,7 @@
 #   version: new  (in a page's front matter) a page that exists only in the New version
 #
 # Production builds for the real domain publish exactly one version, so their HTML carries no trace of the
-# other. Local builds (JEKYLL_ENV=development), and the github.io preview when versions_switcher: true, publish
+# other. While versions_switcher: true, local builds (JEKYLL_ENV=development) and the github.io preview publish
 # both: a page with a New body renders the two bodies wrapped in div.v-now / div.v-new, page.versions.new holds
 # the New front matter for the head and hero, and the switcher in the corner flips html[data-ver] between them.
 require "yaml"
@@ -28,9 +28,10 @@ end
 
 Jekyll::Hooks.register :site, :post_read do |site|
   live = site.config["copy_version"].to_s == "new" ? "new" : "now"
-  # The switcher never reaches the real domain: versions_switcher only applies while url isn't canonical_url.
-  preview = site.config["versions_switcher"] == true && site.config["url"] != site.config["canonical_url"]
-  both = Jekyll.env == "development" || preview
+  # Both versions are built only while the switcher is on (versions_switcher: true), and never for the real
+  # domain: the flag only applies while url isn't canonical_url, or in a local development build.
+  both = site.config["versions_switcher"] == true &&
+         (Jekyll.env == "development" || site.config["url"] != site.config["canonical_url"])
   site.config["versions_both"] = both
 
   # Pages that belong to one version only.

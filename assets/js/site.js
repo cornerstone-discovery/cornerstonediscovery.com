@@ -134,6 +134,16 @@
     if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); }
     if (typeof window.fbq === 'function' && META_EVENTS[name]) { window.fbq('track', META_EVENTS[name]); }
   }
+  // ---- home hero A/B test (docs/HERO-TEST.md): one event when the hero is shown, one for a click on any of
+  // its buttons, links or tabs. Preview links (?hero=) aren't reported.
+  var heroTest = window.CSD_HERO;
+  if (heroTest && !heroTest.forced) {
+    track('hero_view', { hero_variant: heroTest.variant });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.jumbotron .hv a, .ribbon-offset a');
+      if (a) { track('hero_click', { hero_variant: heroTest.variant, link_text: a.textContent.trim().slice(0, 100), link_url: a.href }); }
+    });
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
     if (!a) { return; }

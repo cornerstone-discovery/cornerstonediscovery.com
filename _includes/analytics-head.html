@@ -15,6 +15,12 @@ github.io preview or local dev. IDs come from site.analytics in _config.yml; bla
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // Home hero A/B test (docs/HERO-TEST.md): tag the visitor with their variant before the page view is sent,
+  // on every page, so leads and calls anywhere on the site can be split by it. Preview links (?hero=) don't count.
+  try {
+    var hv = window.CSD_HERO ? (window.CSD_HERO.forced ? '' : window.CSD_HERO.variant) : localStorage.getItem('csd-hero');
+    if (/^[abcd]$/.test(hv || '')) { gtag('set', 'user_properties', { hero_variant: hv }); }
+  } catch (e) {}
   {% if ga %}gtag('config', '{{ ga }}');{% endif %}
   {% if ads %}gtag('config', '{{ ads }}');{% endif %}
   window.CSD_ADS_LEAD = {% if ads and site.analytics.google_ads_lead_label %}'{{ ads }}/{{ site.analytics.google_ads_lead_label }}'{% else %}null{% endif %};

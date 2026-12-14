@@ -53,4 +53,16 @@ Our Blog - Page {{ paginator.page }} of {{ paginator.total_pages }} | Cornerston
 <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#213645">
+{%- if page.layout == "home" %}
+{%- comment -%} HOME HERO A/B TEST (docs/HERO-TEST.md): pick this visitor's hero before first paint. ?hero=a|b|c|d shows one for preview without storing or reporting it; otherwise the choice is random the first time and remembered (localStorage "csd-hero"). {%- endcomment %}
+<script>(function () {
+  var key = 'csd-hero', ok = /^[abcd]$/, v = (new URLSearchParams(location.search).get('hero') || '').toLowerCase(), forced = ok.test(v);
+  if (!forced) {
+    try { v = localStorage.getItem(key); } catch (e) { v = null; }
+    if (!ok.test(v || '')) { v = 'abcd'.charAt(Math.floor(Math.random() * 4)); try { localStorage.setItem(key, v); } catch (e) {} }
+  }
+  document.documentElement.setAttribute('data-hero', v);
+  window.CSD_HERO = { variant: v, forced: forced };
+})();</script>
+{%- endif %}
 {% include analytics-head.html %}

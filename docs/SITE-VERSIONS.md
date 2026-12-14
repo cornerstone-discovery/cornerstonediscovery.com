@@ -9,7 +9,11 @@ Two versions of the site's copy live side by side until one wins:
 
 ## Previewing
 
-Any local build (`bundle exec jekyll build` or `serve`, i.e. `JEKYLL_ENV=development`) contains both versions.
+> **The switcher is off (Dec 2026).** `versions_switcher: false` in `_config.yml`: every build, local and preview,
+> publishes New only, with no trace of Now. Set it back to `true` to get the behaviour described below. The home
+> hero is A/B tested instead: [HERO-TEST.md](HERO-TEST.md).
+
+With the switcher on, any local build (`bundle exec jekyll build` or `serve`, i.e. `JEKYLL_ENV=development`) contains both versions.
 A **Site version: Now | New** bar sits in the bottom-right corner; the choice is remembered across pages and
 `?ver=now` / `?ver=new` in a URL picks one. **Tags** shows the page's `<title>` and meta description for the
 version on screen, with character counts.

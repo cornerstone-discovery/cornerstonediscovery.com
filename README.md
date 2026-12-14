@@ -57,7 +57,8 @@ analytics. Full checklist in [DEPLOY.md](DEPLOY.md).
 
 ## Editing content
 
-* **Two site versions** (Now = live copy, New = nationwide rewrite) are in progress: local builds show both with a
+* **Home hero A/B test**: four heroes, one per visitor, reported to GA4. See [docs/HERO-TEST.md](docs/HERO-TEST.md).
+* **Two site versions** (Now = live copy, New = nationwide rewrite; the preview switcher is off, so every build shows New): with `versions_switcher: true` local builds show both with a
   switcher in the corner, production publishes `copy_version`. A page's New copy lives in `_versions/new/`, so
   edit both while the test runs. See [docs/SITE-VERSIONS.md](docs/SITE-VERSIONS.md).
 

@@ -3,8 +3,9 @@
 service cards (.component). Styles: .awards in _sass/_site.scss.
   include.awards    { badge, badge_alt, lead, text, thanks } (page.awards in the home page's front matter)
   include.heading   optional heading override
+  include.class     extra classes on the section (the home hero test hides it in variant a)
 {%- endcomment -%}
-<section class="awards" id="awards" aria-labelledby="awards-heading">
+<section class="awards{% if include.class %} {{ include.class }}{% endif %}" id="awards" aria-labelledby="awards-heading">
   <div class="container">
     <h2 id="awards-heading" class="text-center">{{ include.heading | default: "Awards &amp; Recognition" }}</h2>
     <div class="component awards-panel">
