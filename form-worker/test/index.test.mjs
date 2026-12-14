@@ -116,6 +116,18 @@ test("validation: name and a real email required; header injection blocked", asy
   }
 });
 
+test("company name is optional; the contact form needs a message", async () => {
+  const f = fakeFetch();
+  const r = await handle(post(without(CONTACT, "Company Name")), ENV, f);
+  assert.equal(r.status, 200);
+  assert.equal(f.calls[1].init.body.get("subject"), "Website inquiry: Jane Lawyer");
+  const g = fakeFetch();
+  const bad = await handle(post(withVal(CONTACT, "Message", " ")), ENV, g);
+  assert.equal(bad.status, 400);
+  assert.equal((await bad.json()).error, "Please enter a message.");
+  assert.equal(g.calls.length, 0);
+});
+
 test("unknown browser origin is refused", async () => {
   const f = fakeFetch();
   const r = await handle(post(CONTACT, { origin: "https://evil.example" }), ENV, f);

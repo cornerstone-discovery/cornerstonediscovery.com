@@ -23,7 +23,7 @@ refuses to publish without an endpoint (.github/workflows/pages.yml).
     <input type="hidden" name="form_id" value="{{ include.form }}">
     <input type="hidden" name="page_url" value="{{ page.url | absolute_url }}">
     <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    {%- if site.data.forms[fk].legend %}<p class="small text-muted">{{ site.data.forms[fk].legend }}</p>{% endif %}
+    {%- if site.data.forms[fk].legend %}<p class="small text-muted form-legend">{{ site.data.forms[fk].legend }}</p>{% endif %}
     {%- for fd in site.data.forms[fk].fields %}
     {%- assign fname = fd.label | remove: ":" | strip -%}
     {%- assign fid = uid | append: "-" | append: forloop.index -%}

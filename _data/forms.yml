@@ -20,7 +20,7 @@ contact:
     required: true
   - type: text
     label: Company Name
-    required: true
+    required: false
   - type: email
     label: Email
     required: true
@@ -29,7 +29,7 @@ contact:
     required: false
   - type: textarea
     label: Message
-    required: false
+    required: true
   - type: captcha
   button: Submit
   gravity_form_id: 1
@@ -37,7 +37,7 @@ contact:
   - contact
   title: Contact Us
   required_marker: '*'
-  legend: '" * " indicates required fields'
+  legend: '* Required'
 lp_digital_forensics:
   fields:
   - type: name
@@ -48,7 +48,7 @@ lp_digital_forensics:
     - Last
   - type: text
     label: 'Firm Name:'
-    required: true
+    required: false
   - type: email
     label: Email
     required: true
@@ -90,7 +90,8 @@ lp_digital_forensics:
   gravity_form_id: 6
   live_pages:
   - digital-forensics__lp
-  required_marker: (Required)
+  required_marker: '*'
+  legend: '* Required'
 lp_e_discovery:
   fields:
   - type: name
@@ -101,7 +102,7 @@ lp_e_discovery:
     - Last
   - type: text
     label: 'Firm Name:'
-    required: true
+    required: false
   - type: email
     label: Email
     required: true
@@ -132,7 +133,8 @@ lp_e_discovery:
   live_pages:
   - e-discovery__lp
   title: e-Discovery Services LP
-  required_marker: (Required)
+  required_marker: '*'
+  legend: '* Required'
 lp_litigation_support:
   fields:
   - type: name
@@ -143,7 +145,7 @@ lp_litigation_support:
     - Last
   - type: text
     label: 'Firm Name:'
-    required: true
+    required: false
   - type: email
     label: Email
     required: true
@@ -185,7 +187,8 @@ lp_litigation_support:
   gravity_form_id: 4
   live_pages:
   - litigation-support__lp
-  required_marker: (Required)
+  required_marker: '*'
+  legend: '* Required'
 lp_nacdl:
   fields:
   - type: text
@@ -199,7 +202,7 @@ lp_nacdl:
     required: false
   - type: textarea
     label: Message
-    required: false
+    required: true
   - type: captcha
   button: Submit
   gravity_form_id: 3
@@ -207,4 +210,4 @@ lp_nacdl:
   - nacdl
   title: NACDL Form
   required_marker: '*'
-  legend: '" * " indicates required fields'
+  legend: '* Required'

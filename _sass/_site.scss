@@ -336,6 +336,9 @@ details.faq {
   // room for the Turnstile widget before its script arrives, so the button doesn't jump
   .cf-turnstile { min-height: 65px; }
   .form-lead { margin-bottom: 15px; }
+  // required marker: same size as the label text, lighter weight, so it reads as a footnote mark
+  .req { color: #b3261e; font-weight: 400; font-size: 1em; line-height: 1; }
+  .form-legend { font-size: 12px; margin-bottom: 12px; }
 }
 .form-compact .checkbox { margin-top: 0; }
 .form-compact .cf-turnstile { min-height: 140px; }

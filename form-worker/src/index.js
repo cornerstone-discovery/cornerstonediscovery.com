@@ -20,6 +20,7 @@ const MAX_BODY_BYTES = 64 * 1024;
 const MAX_FIELDS = 60;
 const MAX_VALUE = 5000;
 const SYSTEM = new Set(["form_id", "page_url", "website", "cf-turnstile-response"]);
+const MESSAGE_REQUIRED = new Set(["contact", "lp_nacdl"]); // matches `required` in _data/forms.yml
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const FORM_TITLES = {
   contact: "Website inquiry",
@@ -125,6 +126,7 @@ export function validate(sub, formId) {
   const email = get(sub, "Email");
   if (!email || !EMAIL_RE.test(email)) return "Please enter a valid email address.";
   if (formId !== "newsletter" && !senderName(sub)) return "Please enter your name.";
+  if (MESSAGE_REQUIRED.has(formId) && !get(sub, "Message")) return "Please enter a message.";
   for (const [k, v] of sub.fields) {
     if (v.length > MAX_VALUE) return `The ${k} field is too long.`;
     if (v.length <= 300 && /[\r\n]/.test(v) && /name|email|phone|firm|company/i.test(k)) return "Invalid characters in the form.";
