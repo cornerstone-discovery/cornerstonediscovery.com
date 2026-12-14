@@ -1,28 +1,11 @@
 {%- comment -%}
-Blog sidebar: the four widgets from the live site, in the same order, styled like the rest of the site's
+Blog sidebar: newsletter sign-up, recent posts, and tags, styled like the rest of the site's
 sidebars, followed by the core services so readers can get from a post to the service it's about.
 {%- endcomment -%}
 <aside class="sidebar blog-sidebar">
   <section class="widget">
     <h2 class="h2 widget-title">Sign Up</h2>
     {% include components/form.html form="newsletter" compact=true %}
-  </section>
-  <section class="widget">
-    <h2 class="h2 widget-title">Jason Silva’s Blog</h2>
-    <div class="jason-silva-blog">
-      <img alt="jason silva" class="jason-silva-profile" src="{{ '/uploads/2021/02/jason.png' | relative_url }}" width="352" height="353" loading="lazy" decoding="async">
-      <div class="blog-text-container">
-        <div class="blog-text">
-          <h3 class="h6"><a href="{{ '/about-us/' | relative_url }}">JASON SILVA</a></h3>
-          <div>
-            <a class="sidebar-blog-job-title" href="{{ '/about-us/' | relative_url }}">DIRECTOR OF OPERATIONS</a>
-            <p class="sidebar-blog-text">As featured in Legal IT Professionals Column on "<a href="{{ '/the-shifting-role-of-e-discovery-in-the-legal-space/' | relative_url }}">The Shifting Role of eDiscovery in the Legal Space</a>."</p>
-            <p class="sidebar-blog-date">September 27, 2016</p>
-          </div>
-        </div>
-        <a class="sidebar-blog-more" href="{{ '/the-shifting-role-of-e-discovery-in-the-legal-space/' | relative_url }}" aria-label="Read Jason Silva's post: The Shifting Role of eDiscovery in the Legal Space">&gt;</a>
-      </div>
-    </div>
   </section>
   <section class="widget">
     <h2 class="h2 widget-title">Recent Posts</h2>

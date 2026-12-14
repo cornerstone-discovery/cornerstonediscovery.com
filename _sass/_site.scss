@@ -569,19 +569,6 @@ html[data-hero="d"] .hv:not(.hv-d), html:not([data-hero]) .hv:not(.hv-b) { displ
 }
 .tagcloud a { display: inline-block; margin: 0 10px 8px 0; line-height: 1.2; }
 
-.jason-silva-blog {
-  background: $mist;
-  .jason-silva-profile { max-width: 100%; height: auto; display: block; }
-  .blog-text-container { display: flex; align-items: stretch; }
-  .blog-text { padding: 10px 15px; flex: 1; }
-  .h6 { margin: 0 0 4px; font-size: 18px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; }
-  .sidebar-blog-job-title { color: $lime-text !important; font-size: 13px; }
-  .sidebar-blog-text { font-size: 14px; margin: 8px 0 4px; }
-  .sidebar-blog-date { color: #828282; font-size: 12px; margin: 0; }
-  .sidebar-blog-more { background: $lime; color: #fff !important; padding: 0 12px; display: flex; align-items: center; font-size: 20px; }
-  .sidebar-blog-more:hover { background: $turq; text-decoration: none; }
-}
-
 // "From the Blog" box at the end of the services sidebar
 .sidebar-recent-posts {
   margin-top: 10px;
