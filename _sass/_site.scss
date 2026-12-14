@@ -400,46 +400,14 @@ details.faq {
 html[data-hero="a"] .hv:not(.hv-a), html[data-hero="b"] .hv:not(.hv-b), html[data-hero="c"] .hv:not(.hv-c),
 html[data-hero="d"] .hv:not(.hv-d), html:not([data-hero]) .hv:not(.hv-b) { display: none !important; }
 
-.homeheadline { padding-bottom: 25px; }
-.jumbotron .home-hero-lead {
-  max-width: 760px; margin: 18px auto 0;
-  font-family: 'Roboto Condensed', sans-serif; font-size: 24px; line-height: 1.3; color: #fff; text-shadow: #000 1px 1px;
-}
-.home-hero-cta { padding-bottom: 28px; }
-.home-hero-cta a { margin: 0 6px 10px; }
-.jumbotron .home-hero-award {
-  margin: 0; padding-bottom: 70px;
-  font-family: 'Roboto Condensed', sans-serif; font-size: 15px; line-height: 1.5; text-transform: uppercase; letter-spacing: .03em;
-  a { color: #fff; text-decoration: underline; text-decoration-color: $lime; text-underline-offset: 5px; }
-  a:hover, a:focus { color: $turq; }
-}
 // a (the original): room under the button for the ribbon that overlaps the bottom of the hero. The ribbon's
 // folded ends reach past the container at tablet width, so the section clips them instead of scrolling sideways.
+// B, C, and D are styled in _sass/_hero-test.scss.
+.homeheadline { padding-bottom: 25px; }
+.home-hero-cta { padding-bottom: 28px; }
+.home-hero-cta a { margin: 0 6px 10px; }
 .hv-a .home-hero-cta { padding-bottom: 80px; }
 .services-section { overflow-x: clip; }
-// c: text on the left, badge on the right (stacked and centred below desktop width, with a smaller badge)
-.home-hero-split {
-  .homeheadline, .home-hero-cta { text-align: center; }
-  .home-hero-cta { padding-bottom: 10px; }
-  .home-hero-badge { padding-bottom: 50px; }
-  .home-hero-badge img { width: auto; max-width: 100%; height: auto; max-height: 150px; }
-  .home-hero-award { padding: 10px 0 0; }
-}
-@media (min-width: 992px) {
-  .home-hero-split {
-    display: flex; align-items: center; padding-bottom: 60px;
-    &::before, &::after { display: none; } // Bootstrap's clearfix would become flex items
-    .homeheadline, .home-hero-cta { text-align: left; }
-    .home-hero-lead { margin-left: 0; }
-    .home-hero-cta { padding-bottom: 0; }
-    .home-hero-cta a { margin-left: 0; margin-right: 12px; }
-    .home-hero-badge { padding-bottom: 0; }
-    .home-hero-badge img { max-height: 200px; }
-  }
-}
-// d: the service tabs close the hero, so the button needs less room under it; tabs centred from tablet up
-.hv-d .home-hero-cta { padding-bottom: 50px; }
-@media (min-width: 768px) { .jumbotron .section-tabs ul { justify-content: center; margin-left: 0; } }
 
 // ---- "Awards & Recognition" section (home): badge beside the write-up, on the service-card panel ----
 .awards {
@@ -612,10 +580,8 @@ html[data-hero="d"] .hv:not(.hv-d), html:not([data-hero]) .hv:not(.hv-b) { displ
   }
   .tli-badge { left: auto; right: 22px; top: -26px; margin: 0; max-height: 84px; z-index: 2; }
   #humble-brag .h4 { font-size: 16px; line-height: 1.4; }
-  .jumbotron .home-hero-lead { font-size: 18px; }
   .home-hero-cta { padding-bottom: 18px; }
   .home-hero-cta a { display: block; margin: 0 auto 10px; max-width: 320px; }
-  .jumbotron .home-hero-award { padding-bottom: 36px; font-size: 13px; }
   .awards h3 { font-size: 22px; }
   #edrm .h2 { font-size: 24px; line-height: 1.2; }
   #junto .h2 { font-size: 26px; }

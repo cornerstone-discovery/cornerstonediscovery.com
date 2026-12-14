@@ -6,15 +6,14 @@ link to one variant can be shared. Same bar as the old Now/New switcher (.ab-swi
 <div class="ab-switch hero-switch" role="group" aria-label="Home hero preview">
   <span>Hero:</span>
   <button type="button" data-h="a" title="Original: ribbon and badge">A</button>
-  <button type="button" data-h="b" title="Single source">B</button>
-  <button type="button" data-h="c" title="Award-forward: badge beside the headline">C</button>
-  <button type="button" data-h="d" title="Evidence headline with service tabs">D</button>
+  <button type="button" data-h="b" title="Evidence Report: report card with the award seal">B</button>
+  <button type="button" data-h="c" title="In the Lab: chip-off footage, award medallion">C</button>
+  <button type="button" data-h="d" title="Daylight: light hero, cornerstone pixels, award placard">D</button>
 </div>
 <script>(function () {
   var root = document.documentElement, buttons = document.querySelectorAll('.hero-switch [data-h]');
   function show(v) {
     root.setAttribute('data-hero', v);
-    window.dispatchEvent(new Event('resize')); // tab strips re-measure (assets/js/site.js)
     try { localStorage.setItem('csd-hero-preview', v); } catch (e) {}
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.h === v ? 'true' : 'false'); });
     history.replaceState(null, '', location.pathname + '?hero=' + v + location.hash);

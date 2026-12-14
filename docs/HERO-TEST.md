@@ -4,15 +4,20 @@ The home page carries four heroes and shows each visitor one of them.
 
 | Variant | What it is | Preview |
 | --- | --- | --- |
-| **a** | The original: old headline, one button, the award ribbon and badge across the bottom of the hero, the brag line under it. No Awards & Recognition section (the ribbon carries the award). | `/?hero=a` |
-| **b** | Single-source headline, lead line, two buttons, a one-line award link. | `/?hero=b` |
-| **c** | Award-forward: headline, lead, and buttons on the left, the badge on the right. | `/?hero=c` |
-| **d** | "Find the Evidence. Manage It. Present It in Court.", one button, the four services as tabs along the bottom. | `/?hero=d` |
+| **a** | The original: the theme's glowing-squares photo, the old headline centred, one button, the green award ribbon and badge across the bottom of the hero, the brag line under it. No Awards & Recognition section (the ribbon carries the award). | `/?hero=a` |
+| **b** | "Evidence Report": a deep navy field with a technical grid. "Evidence that holds up in court." on the left with certification chips; on the right an examiner's report card walks the chain of custody (Collect, Process, Review, Present) and the award is a lime seal stamped on its corner. A short scan, tick, and stamp sequence plays once. | `/?hero=b` |
+| **c** | "In the Lab": a tall hero over a navy-duotone loop of our own chip-off footage. "From the chip to the courtroom." set large at the bottom left; the award is a slowly turning medallion; a strip closes the hero with a link to chip-off forensics and a Pause motion button. Phones and reduced motion get a still, no video. | `/?hero=c` |
+| **d** | "Daylight": the only light hero. Navy nav bar, then "Every case needs a cornerstone." in navy on a white-to-mist field, with the logo's cornerstone and lime and turquoise pixel squares drawn at scale on the right and the award as a placard pinned to the stone. | `/?hero=d` |
 
 ## How it works
 
-* The text for each variant is `hero.a` to `hero.d` in the front matter of `index.html`; the markup is in
-  `_layouts/home.html`; the styles are under "home hero A/B test" in `_sass/_site.scss`.
+* A's text is `hero.a` in the front matter of `index.html` and its markup is in `_layouts/home.html` (styles under
+  "home hero A/B test" in `_sass/_site.scss`). B, C, and D are `_includes/home-hero/b.html`, `c.html` (plus
+  `c-media.html`, its footage layer), and `d.html`, styled in `_sass/_hero-test.scss`, where every rule is scoped to
+  its variant with `html[data-hero="…"]`.
+* C's footage is `assets/v/lab-loop.mp4` (950 KB) and `.webm` (660 KB), a 9-second grayscale cut of the chip-off
+  video, with stills `assets/v/lab-poster.webp` and `lab-poster-phone.webp`. The video loads only on screens 768px
+  and wider, only while C is showing, and never under reduced motion.
 * On the live site, a script in the `<head>` (`_includes/head.html`, home page only) picks a variant at random on a visitor's
   first visit, remembers it in `localStorage` (`csd-hero`), and sets `html[data-hero]` before the page paints, so
   there is no flash of another variant. Without JavaScript, visitors get **b**.
@@ -45,6 +50,6 @@ Give it enough traffic before calling it: a few hundred users per variant at the
 
 ## Ending the test
 
-Keep the winner's block in `_layouts/home.html` and its text in `index.html`, delete the other three, the
-`.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
+Keep the winner (its include, or A's block and front matter), delete the other three and their styles in
+`_sass/_hero-test.scss` (and C's files in `assets/v/` if C loses), the `.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
 `assets/js/site.js`, and this file.
