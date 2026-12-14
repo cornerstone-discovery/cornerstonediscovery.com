@@ -1,4 +1,4 @@
-# Client testimonials shown in the home/about carousel (text, titles and links as on the live site; the two firms without a link have none there).
+# Client testimonials shown in the home/about carousel (text, titles and links as on the live site; firms without a link have none there, or their old link went dead: Paul Hastings and Drinker Biddle, removed Dec 2026).
 - quote: Cornerstone taught us how their command of our court documents could assist us in providing the jury with the kind of seamless trial presentation that at times seemed to replicate a well-choreographed Broadway play. It&rsquo;s difficult to imagine how any complex case - in the 21st Century - can be presented well without a top-flight team of trial technicians. There are none better than the people at Cornerstone Discovery.
   name: Dennis J. Cogan
   title: Attorney
@@ -15,7 +15,6 @@
   name: Kurt W. Hansson
   title: Partner
   org: Paul Hastings LLP
-  url: http://www.paulhastings.com/professionals/details/kurthansson
   logo: /assets/i/Paul-Hastings.jpg
 - quote: Cornerstone is the best technology company I have worked with. No job is too big or small. 3:00 p.m. or 3:00 a.m. they are available if needed. My technical limitations were no problem. They made me look good during trial. Their discovery management software is cloud based and easy to use. If you need discovery management, expert services, or trial support, call them.
   name: Mark W. Catanzaro
@@ -27,7 +26,6 @@
   name: William McSwain
   title: Partner
   org: Drinker Biddle & Reath LLP
-  url: https://www.drinkerbiddle.com/people/attorneys/mcswain-william-m
   logo: /assets/i/Drinker-Biddle.jpg
 - quote: I hired Cornerstone to examine a complex DVR security system that had already been examined by Philadelphia Detectives and FBI specialists. The FBI issued a report that the security system was inoperable. Cornerstone performed their own tests and found spliced footage. They explained highly technical terms and concepts in a way that was easy to understand, that ultimately exonerated my client.
   name: David M. Walker

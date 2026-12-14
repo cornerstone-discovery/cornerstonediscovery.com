@@ -142,6 +142,8 @@ defaults:
     values:
       layout: page
   - scope:
+      # Social-share image (og:image / X card) for every page; posts use their own image.
+      image: /assets/i/og-default.jpg
       path: _public
     values:
       sitemap: false
