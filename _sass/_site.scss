@@ -239,15 +239,22 @@ section.content {
 // the home page's copy runs the full container width; cap the line length (~100 characters) so it stays readable
 .home-copy { p, li { max-width: 720px; } }
 section.content .row + hr { clear: both; }
-// About Us side column (_includes/components/about-glance.html): a navy key-facts card, then the pull quote
+// Sidebar-style panels outside .sidebar (About "At a Glance", Contact "Call or Email Us"): the same heading as
+// "Additional Services" (.sidebar .h2) and the same pale panel as the service cards (.component)
+%sidebar-title {
+  display: block; margin: 20px 0 20px; padding: 10px 0; border-bottom: 1px solid $navy; color: $navy;
+  font-family: 'Roboto Condensed', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.1; text-transform: uppercase;
+}
+%sidebar-panel { background: $mist url(../i/bg_cornercomponent.png) top right no-repeat; color: #333; }
+// About Us side column (_includes/components/about-glance.html): a key-facts panel, then the pull quote
+.about-glance-title { @extend %sidebar-title; }
 .about-glance-card {
-  margin: 20px 0 30px; padding: 22px 22px 6px; background: $navy; color: #fff; border-top: 4px solid $lime;
-  .h3 { margin: 0 0 16px; color: #fff; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 18px; }
+  @extend %sidebar-panel; margin: 0 0 30px; padding: 20px 20px 6px;
   dl { margin: 0; }
-  dl > div { padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+  dl > div { padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid rgba(33, 54, 69, .15); }
   dl > div:last-child { border-bottom: 0; margin-bottom: 0; }
-  dt { color: $lime; font-family: 'Roboto Slab', serif; font-size: 22px; font-weight: 700; line-height: 1.2; }
-  dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .88); }
+  dt { color: $navy; font-family: 'Roboto Condensed', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+  dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 }
 // in-content separators: WordPress "wide" separator blocks on live (2px grey at 40% opacity)
 section.content hr:not(.blurb-rule):not(.hr-contact-info):not(.visible-xs) {
@@ -366,11 +373,11 @@ details.faq {
   @media (max-width: 599px) { .btn-primary { width: 100%; } }
 }
 .contact-direct {
-  background: $navy; color: #fff; padding: 30px; margin-bottom: 30px;
-  h2 { margin: 0 0 8px; color: #fff; }
-  h3 { margin: 25px 0 10px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); color: #fff; font-size: 18px; font-weight: 700; }
-  a { color: #fff; }
-  a:hover, a:focus { color: $lime; }
+  margin-bottom: 30px;
+  h2 { @extend %sidebar-title; margin-top: 0; }
+  h3 { margin: 25px 0 10px; padding-top: 20px; border-top: 1px solid rgba(33, 54, 69, .15); color: $navy; font-size: 18px; font-weight: 700; text-transform: uppercase; }
+  a { color: $navy; }
+  a:hover, a:focus { color: $lime-text; }
   .contact-direct-links {
     list-style: none; margin: 15px 0 0; padding: 0;
     li { margin-bottom: 10px; }
@@ -379,8 +386,9 @@ details.faq {
     i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: $lime; color: $navy; font-size: 16px; display: flex; align-items: center; justify-content: center; }
   }
   .contact-direct-office { margin-bottom: 10px; }
-  .contact-direct-note { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 13px; color: rgba(255, 255, 255, .8); }
+  .contact-direct-note { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid rgba(33, 54, 69, .15); font-size: 13px; color: #555; }
 }
+.contact-direct-panel { @extend %sidebar-panel; padding: 25px; }
 .contact-about {
   max-width: 900px; margin-top: 10px;
   .contact-award { float: right; margin: 0 0 15px 30px; }
