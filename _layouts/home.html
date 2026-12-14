@@ -2,43 +2,36 @@
 layout: default
 ---
 {%- comment -%}
-Home page. Markup mirrors the live theme section for section (hero, ribbon + badge, services, EDRM, Junto,
-testimonials, copy) so the original stylesheet renders it identically. As on live, the page's <h1> is the first
-heading of the copy. Addition: the "Our Offices" band highlighting both locations.
+Home page. The bands (services, EDRM, Junto, testimonials, copy) mirror the live theme section for section so
+the original stylesheet renders them identically. As on live, the page's <h1> is the first heading of the copy.
+Ours: the hero (headline, lead line, two buttons and a one-line award mention; page.h1 / hero_lead / hero_award,
+with New-version overrides from _versions/new/index.html), the "Awards & Recognition" section (the award badge
+lived in a ribbon across the hero until Dec 2026) and the "Our Offices" band.
 {%- endcomment -%}
 <div class="jumbotron"{% if page.header_image %} style="background-image: url({{ page.header_image | relative_url }})"{% endif %}>
   <div class="titlebg">
     {% include nav.html %}
     <div class="container">
+      {%- assign nv = page.versions.new %}
       <div class="homeheadline text-center">
-        <div class="h1">{{ page.h1 | default: site.tagline }} <span class="emphasis"></span></div>
+        <div class="h1">{% if nv.h1 %}<span class="v-now">{{ page.h1 | default: site.tagline }}</span><span class="v-new">{{ nv.h1 }}</span>{% else %}{{ page.h1 | default: site.tagline }}{% endif %}</div>
+        {%- if page.hero_lead %}
+        <p class="home-hero-lead">{% if nv.hero_lead %}<span class="v-now">{{ page.hero_lead }}</span><span class="v-new">{{ nv.hero_lead }}</span>{% else %}{{ page.hero_lead }}{% endif %}</p>
+        {%- endif %}
       </div>
       <div class="home-hero-cta">
         <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a>
+        <a href="#services" class="btn btn-secondary">Explore Our Services</a>
       </div>
+      {%- if page.hero_award and page.awards %}
+      <p class="home-hero-award text-center"><a href="#awards">{{ page.hero_award }}</a></p>
+      {%- endif %}
     </div>
   </div>
 </div>
 
-<section class="services-section">
+<section class="services-section" id="services">
   <div class="container">
-    {%- if page.ribbon %}
-    <div class="row ribbon-offset">
-      <div class="col-lg-9 col-lg-offset-1 col-md-6 col-sm-6 col-sm-offset-0">
-        {%- if page.ribbon.badge %}<img width="194" height="190" src="{{ page.ribbon.badge | relative_url }}" class="tli-badge" alt="{{ page.ribbon.badge_alt }}" decoding="async">{% endif %}
-        <div class="ribbon">
-          <div class="ribbon-stitches-top"></div>
-          <strong class="ribbon-content"><div class="h2">{{ page.ribbon.text }}</div></strong>
-          <div class="ribbon-stitches-bottom"></div>
-        </div>
-      </div>
-    </div>
-    {%- endif %}
-    {%- if page.brag %}
-    <div id="humble-brag" class="row humble-brag component">
-      <div class="col-sm-12 text-center"><div class="h4">{{ page.brag }}</div></div>
-    </div>
-    {%- endif %}
     <div class="home-services">
       {%- for svc in site.data.services %}
       {% include components/service-card.html service=svc %}
@@ -50,6 +43,7 @@ heading of the copy. Addition: the "Our Offices" band highlighting both location
 {% include components/edrm.html %}
 {% include components/junto.html %}
 {% include components/testimonials.html %}
+{% if page.awards %}{% include components/awards.html awards=page.awards %}{% endif %}
 {% include components/offices.html %}
 
 <section class="content home-copy">

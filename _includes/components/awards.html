@@ -1,0 +1,21 @@
+{%- comment -%}
+"Awards & Recognition" section (home): the award badge beside a short write-up, on the same pale panel as the
+service cards (.component). Styles: .awards in _sass/_site.scss.
+  include.awards    { badge, badge_alt, lead, text, thanks } (page.awards in the home page's front matter)
+  include.heading   optional heading override
+{%- endcomment -%}
+<section class="awards" id="awards" aria-labelledby="awards-heading">
+  <div class="container">
+    <h2 id="awards-heading" class="text-center">{{ include.heading | default: "Awards &amp; Recognition" }}</h2>
+    <div class="component awards-panel">
+      <div class="awards-badge"><img width="194" height="190" src="{{ include.awards.badge | relative_url }}" alt="{{ include.awards.badge_alt }}" loading="lazy" decoding="async"></div>
+      <div class="awards-copy">
+        <h3>{{ include.awards.lead }}</h3>
+        <p>{{ include.awards.text }}</p>
+        {%- if include.awards.thanks %}
+        <p>{{ include.awards.thanks }}</p>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
