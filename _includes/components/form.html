@@ -3,6 +3,10 @@ Renders one form from _data/forms.yml (ported field-for-field from the live Grav
 contact-form worker. Field names are the labels, so the email lists them exactly as the visitor saw them.
   {% include components/form.html form="contact" %}            full-width horizontal form
   {% include components/form.html form="newsletter" compact=true %}  sidebar widget
+  {% include components/form.html form="contact" stacked=true %}     labels above the fields, short fields two
+                                                                     to a row (the contact page's form card)
+  include.heading  heading above the form (default: the form's title in forms.yml)
+  include.intro    one line under the heading
 Always rendered (so every page looks like live). Until contact_form.endpoint is set the form is marked
 data-unconnected and site.js tells the visitor to call/email instead of submitting; the production deploy
 refuses to publish without an endpoint (.github/workflows/pages.yml).
@@ -10,9 +14,12 @@ refuses to publish without an endpoint (.github/workflows/pages.yml).
 {%- comment -%} Index the data in place: assigning whole hashes makes Liquid walk them (and intermittently crash on Windows). {%- endcomment -%}
 {%- assign fk = include.form -%}
 {%- assign uid = include.form | append: "-" | append: include.compact -%}
-<div class="contact-form form-{{ include.form }}{% if include.compact %} form-compact{% endif %}">
-  {%- if include.heading %}<h3>{{ include.heading }}</h3>{% elsif site.data.forms[fk].title %}<h3 class="form-title">{{ site.data.forms[fk].title }}</h3>{% endif %}
-  <form class="{% unless include.compact %}form-horizontal {% endunless %}js-contact-form" action="{{ site.contact_form.endpoint | default: '#' }}" method="POST" novalidate{% unless site.contact_form.endpoint %} data-unconnected{% endunless %}>
+{%- assign narrow = include.compact | default: include.stacked -%}
+{%- if include.stacked %}{% assign ftag = "h2" %}{% else %}{% assign ftag = "h3" %}{% endif -%}
+<div class="contact-form form-{{ include.form }}{% if include.compact %} form-compact{% endif %}{% if include.stacked %} form-stacked{% endif %}">
+  {%- if include.heading %}<{{ ftag }}>{{ include.heading }}</{{ ftag }}>{% elsif site.data.forms[fk].title %}<{{ ftag }} class="form-title">{{ site.data.forms[fk].title }}</{{ ftag }}>{% endif %}
+  {%- if include.intro %}<p class="form-lead">{{ include.intro }}</p>{% endif %}
+  <form class="{% unless narrow %}form-horizontal {% endunless %}js-contact-form" action="{{ site.contact_form.endpoint | default: '#' }}" method="POST" novalidate{% unless site.contact_form.endpoint %} data-unconnected{% endunless %}>
     <input type="hidden" name="form_id" value="{{ include.form }}">
     <input type="hidden" name="page_url" value="{{ page.url | absolute_url }}">
     <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -21,13 +28,14 @@ refuses to publish without an endpoint (.github/workflows/pages.yml).
     {%- assign fname = fd.label | remove: ":" | strip -%}
     {%- assign fid = uid | append: "-" | append: forloop.index -%}
     {%- capture lbl %}{{ fd.label }}{% if fd.required %} <span class="req">{{ site.data.forms[fk].required_marker | default: "*" }}</span>{% endif %}{% endcapture -%}
-    {%- if include.compact %}{% assign lcls = "" %}{% assign wrap = "" %}{% else %}{% assign lcls = "col-sm-4 control-label" %}{% assign wrap = "col-sm-8" %}{% endif %}
+    {%- if narrow %}{% assign lcls = "" %}{% assign wrap = "" %}{% else %}{% assign lcls = "col-sm-4 control-label" %}{% assign wrap = "col-sm-8" %}{% endif %}
     {%- case fd.type %}
     {%- when "html" %}
     <p class="form-intro">{{ fd.text }}</p>
     {%- when "captcha" %}
-    {%- if site.contact_form.recaptcha_site_key %}
-    <div class="form-group"><label class="sr-only">CAPTCHA</label><div class="{% unless include.compact %}col-sm-offset-4 col-sm-8{% endunless %}"><div class="g-recaptcha"{% if include.compact %} data-size="compact"{% endif %} data-sitekey="{{ site.contact_form.recaptcha_site_key }}"></div></div></div>
+    {%- comment %} Cloudflare Turnstile: site.js loads the script when a form nears the viewport and renders the widget here. {% endcomment %}
+    {%- if site.contact_form.turnstile_site_key %}
+    <div class="form-group form-captcha"><div class="{% unless narrow %}col-sm-offset-4 col-sm-8{% endunless %}"><div class="cf-turnstile" data-size="{% if include.compact %}compact{% else %}flexible{% endif %}" data-action="{{ include.form }}" data-sitekey="{{ site.contact_form.turnstile_site_key }}"></div></div></div>
     {%- endif %}
     {%- when "name" %}
     <div class="form-group">
@@ -54,14 +62,14 @@ refuses to publish without an endpoint (.github/workflows/pages.yml).
       <div class="{{ wrap }}"><textarea id="{{ fid }}" name="{{ fname }}" rows="5" class="form-control" maxlength="5000"{% if fd.required %} required{% endif %}></textarea></div>
     </div>
     {%- else %}
-    <div class="form-group">
+    <div class="form-group{% if include.stacked %} form-half{% endif %}">
       <label class="{{ lcls }}{% if fd.hide_label %} sr-only{% endif %}" for="{{ fid }}">{{ lbl }}</label>
       <div class="{{ wrap }}"><input id="{{ fid }}" type="{{ fd.type }}" name="{{ fname }}" class="form-control" maxlength="{% if fd.type == 'email' %}254{% else %}200{% endif %}"{% if fd.placeholder %} placeholder="{{ fd.placeholder }}"{% endif %}{% if fd.type == 'email' %} autocomplete="email"{% elsif fd.type == 'tel' %} autocomplete="tel"{% elsif fname == 'Name' %} autocomplete="name"{% elsif fname contains 'Company' or fname contains 'Firm' %} autocomplete="organization"{% endif %}{% if fd.required or fd.type == 'email' %} required{% endif %}></div>
     </div>
     {%- endcase %}
     {%- endfor %}
-    <div class="form-group">
-      <div class="{% unless include.compact %}col-sm-offset-4 col-sm-8{% endunless %}">
+    <div class="form-group form-actions">
+      <div class="{% unless narrow %}col-sm-offset-4 col-sm-8{% endunless %}">
         <button type="submit" class="btn btn-primary">{{ site.data.forms[fk].button }}</button>
         {%- unless include.compact %}<p class="small text-muted form-note">We'll only use this to respond to you. See our <a href="{{ '/privacy-policy/' | relative_url }}">privacy policy</a>.</p>{% endunless %}
         <div class="form-status alert hidden" role="status" aria-live="polite"></div>

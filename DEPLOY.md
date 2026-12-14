@@ -28,10 +28,10 @@ Nothing here touches the live site or DNS until step 4. For the test weeks:
 | `analytics.meta_pixel_id` | Meta Events Manager → Data sources → the pixel's ID. Set to our pixel `1184826961874042` (our Meta Business account). Blank = no Meta script. |
 | `facebook_domain_verification` | Meta Business Suite → Settings → Brand safety → Domains → cornerstonediscovery.com → meta-tag option → the `content` value. Click **Verify** there after the cut-over. |
 | `webmaster_verifications.google` / `.bing` | Search Console / Bing Webmaster → add property → HTML tag → the `content` value. |
-| `contact_form.recaptcha_site_key` | reCAPTCHA admin → v2 "I'm not a robot" → site key. Domains: `cornerstonediscovery.com`, `cornerstone-discovery.github.io`, `localhost`. |
+| `contact_form.turnstile_site_key` | Cloudflare dashboard → Turnstile → Add widget (mode: Managed) → site key. Hostnames: `cornerstonediscovery.com`, `cornerstone-discovery.github.io`, `localhost`. |
 | `contact_form.endpoint` | Printed by `npm run deploy` in `form-worker/` (step 2). |
 
-**`form-worker/secrets.json` (secret — never commit):** `RECAPTCHA_SECRET`, `MAILGUN_API_KEY`. Template:
+**`form-worker/secrets.json` (secret — never commit):** `TURNSTILE_SECRET`, `MAILGUN_API_KEY`. Template:
 `form-worker/secrets.example.json`.
 
 In GA4 → Admin → Events, mark **`generate_lead`** (and optionally `click_to_call`, `click_to_email`) as key events.
@@ -44,13 +44,21 @@ and make that group the primary one.
 
 ## 2. Contact-form worker
 
+1. Cloudflare dashboard → **Turnstile** → Add widget. Site key → `_config.yml`, secret key → `secrets.json`.
+2. Mailgun → `mg.cornerstonediscovery.com` → new **sending API key** → `secrets.json`.
+3. Deploy:
+
 ```bash
 cd form-worker
 npm install
 npm run login
+cp secrets.example.json secrets.json   # paste the two secrets in
 npm run deploy
 npm run secrets
 ```
+
+4. Put the printed `workers.dev` URL in `_config.yml` → `contact_form.endpoint`, push, and send a test inquiry
+   from the preview site.
 
 Details: [form-worker/README.md](form-worker/README.md).
 

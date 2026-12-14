@@ -333,9 +333,56 @@ details.faq {
   .form-status { margin-top: 15px; }
   fieldset legend { border: 0; font-size: 14px; font-weight: 700; margin-bottom: 0; }
   .checkbox { margin-top: 0; }
-  .g-recaptcha { min-height: 78px; }
+  // room for the Turnstile widget before its script arrives, so the button doesn't jump
+  .cf-turnstile { min-height: 65px; }
+  .form-lead { margin-bottom: 15px; }
 }
 .form-compact .checkbox { margin-top: 0; }
+.form-compact .cf-turnstile { min-height: 140px; }
+
+// ---- contact page (_layouts/contact.html, form_first): form card + call/email panel, copy below ----
+.contact-lead { padding-top: 10px; }
+.contact-card {
+  background: #fff; border-top: 4px solid $lime; padding: 30px 30px 15px; margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(33, 54, 69, .16);
+  .contact-form { margin-top: 0; }
+  h2 { margin: 0 0 8px; color: $navy; }
+}
+// labels above the fields; short fields pair up from tablets on
+.form-stacked {
+  form { display: grid; grid-template-columns: 1fr; column-gap: 20px; }
+  form > * { grid-column: 1 / -1; min-width: 0; }
+  label { color: $navy; }
+  .form-control { height: 44px; font-size: 16px; }
+  textarea.form-control { height: auto; min-height: 150px; resize: vertical; }
+  .btn-primary { padding: 12px 36px; font-size: 16px; }
+  @media (min-width: 600px) {
+    form { grid-template-columns: 1fr 1fr; }
+    .form-half { grid-column: auto; }
+  }
+  @media (max-width: 599px) { .btn-primary { width: 100%; } }
+}
+.contact-direct {
+  background: $navy; color: #fff; padding: 30px; margin-bottom: 30px;
+  h2 { margin: 0 0 8px; color: #fff; }
+  h3 { margin: 25px 0 10px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); color: #fff; font-size: 18px; font-weight: 700; }
+  a { color: #fff; }
+  a:hover, a:focus { color: $lime; }
+  .contact-direct-links {
+    list-style: none; margin: 15px 0 0; padding: 0;
+    li { margin-bottom: 10px; }
+    a { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
+    @media (max-width: 480px) { a { font-size: 16px; } }
+    i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: $lime; color: $navy; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  }
+  .contact-direct-office { margin-bottom: 10px; }
+  .contact-direct-note { margin: 20px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 13px; color: rgba(255, 255, 255, .8); }
+}
+.contact-about {
+  max-width: 900px; margin-top: 10px;
+  .contact-award { float: right; margin: 0 0 15px 30px; }
+  @media (max-width: 599px) { .contact-award { float: none; margin: 0 0 15px; } }
+}
 
 // ---- "Our Offices" band (home, contact) ----
 .offices {

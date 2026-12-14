@@ -1,8 +1,8 @@
 // Local test server for the worker — no Cloudflare account needed.
 //   npm run dev                         -> http://localhost:8787, DRY_RUN (emails are printed, not sent)
 // Point the site at it with contact_form.endpoint: http://localhost:8787 in a local config override.
-// Uses Google's public reCAPTCHA *test* keys unless RECAPTCHA_SECRET is set in the environment, so the
-// "I'm not a robot" box always passes locally.
+// Uses Cloudflare's public Turnstile *test* secret unless TURNSTILE_SECRET is set in the environment, so the
+// check always passes locally (pair it with the test site key 1x00000000000000000000AA).
 import http from "node:http";
 import { handle } from "./src/index.js";
 
@@ -15,7 +15,7 @@ const env = {
   NEWSLETTER_THANK_YOU_URL: "http://localhost:4000/thank-you-newsletter/",
   ERROR_URL: "http://localhost:4000/contact/",
   DRY_RUN: process.env.DRY_RUN ?? "true",
-  RECAPTCHA_SECRET: process.env.RECAPTCHA_SECRET ?? "6LeIxAcTAAAAAGG-vFi1TnRWxMZNFuojJ4WifJWe",
+  TURNSTILE_SECRET: process.env.TURNSTILE_SECRET ?? "1x0000000000000000000000000000000AA",
   MAILGUN_API_KEY: process.env.MAILGUN_API_KEY ?? "",
   ALLOW_NO_CAPTCHA: process.env.ALLOW_NO_CAPTCHA ?? "false",
 };

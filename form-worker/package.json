@@ -2,7 +2,7 @@
   "name": "cornerstone-contact",
   "private": true,
   "type": "module",
-  "description": "Contact-form endpoint for cornerstonediscovery.com (Cloudflare Worker): reCAPTCHA + Mailgun.",
+  "description": "Contact-form endpoint for cornerstonediscovery.com (Cloudflare Worker): Turnstile + Mailgun.",
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "dev": "node dev-server.mjs",

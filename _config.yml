@@ -60,7 +60,7 @@ social:
 # ═══════════════════════════════════════════════════════════════════════════════════════════
 #  INTEGRATIONS — every public ID the site uses lives here. Blank = feature off.
 #  These are all public values (they end up in the HTML). SECRETS NEVER GO IN THIS REPO:
-#  the reCAPTCHA secret and Mailgun API key live in form-worker/secrets.json (git-ignored)
+#  the Turnstile secret and Mailgun API key live in form-worker/secrets.json (git-ignored)
 #  and are pushed to Cloudflare with `npm run secrets` — see form-worker/README.md.
 # ═══════════════════════════════════════════════════════════════════════════════════════════
 analytics:
@@ -86,8 +86,9 @@ contact_form:
   # after the DNS cut-over, the worker route makes it same-origin: /api/contact
   # Blank = the form is replaced by email/phone buttons.
   endpoint:
-  # reCAPTCHA v2 ("I'm not a robot" checkbox) SITE key — public. Its secret goes in form-worker/secrets.json.
-  recaptcha_site_key:
+  # Cloudflare Turnstile SITE key (Cloudflare dashboard > Turnstile > the widget) — public. Its secret goes in
+  # form-worker/secrets.json. Blank = the forms render without the spam check (and the worker rejects them).
+  turnstile_site_key:
 
 # URLs — posts keep the WordPress-era root permalinks (/post-slug/), pages set their own.
 permalink: /:title/
@@ -141,9 +142,9 @@ defaults:
       type: pages
     values:
       layout: page
-  - scope:
       # Social-share image (og:image / X card) for every page; posts use their own image.
       image: /assets/i/og-default.jpg
+  - scope:
       path: _public
     values:
       sitemap: false

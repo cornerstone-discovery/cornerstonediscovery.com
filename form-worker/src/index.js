@@ -1,12 +1,12 @@
 // Form endpoint for cornerstonediscovery.com (Cloudflare Worker).
 //
 // Handles every form on the site (_data/forms.yml): contact, newsletter sign-up, the three service landing
-// pages and NACDL. Replaces WordPress/Gravity Forms and the old web/simple-submit.php: verifies reCAPTCHA
-// server-side, then emails the submission to info@ through Mailgun's HTTP API (Reply-To = the sender).
+// pages and NACDL. Replaces WordPress/Gravity Forms and the old web/simple-submit.php: verifies Cloudflare
+// Turnstile server-side, then emails the submission to info@ through Mailgun's HTTP API (Reply-To = the sender).
 // Nothing is stored.
 //
 // Field names are the human labels ("Firm Name", "Needs (Check all that apply)") so the email reads exactly
-// like the form. System fields: form_id, page_url, website (honeypot), g-recaptcha-response.
+// like the form. System fields: form_id, page_url, website (honeypot), cf-turnstile-response.
 //
 // Accepts application/x-www-form-urlencoded, multipart/form-data or JSON.
 //   Accept: application/json  -> {"ok": true} / {"ok": false, "error": "..."}  (site.js uses this)
@@ -14,12 +14,12 @@
 //
 // Config (wrangler.toml [vars]):  MAIL_TO, MAIL_FROM, MAILGUN_DOMAIN, MAILGUN_REGION, ALLOWED_ORIGINS,
 //                                 THANK_YOU_URL, NEWSLETTER_THANK_YOU_URL, ERROR_URL, DRY_RUN, ALLOW_NO_CAPTCHA
-// Secrets (npm run secrets):      RECAPTCHA_SECRET, MAILGUN_API_KEY
+// Secrets (npm run secrets):      TURNSTILE_SECRET, MAILGUN_API_KEY
 
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_FIELDS = 60;
 const MAX_VALUE = 5000;
-const SYSTEM = new Set(["form_id", "page_url", "website", "g-recaptcha-response"]);
+const SYSTEM = new Set(["form_id", "page_url", "website", "cf-turnstile-response"]);
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const FORM_TITLES = {
   contact: "Website inquiry",
@@ -60,11 +60,11 @@ export async function handle(request, env, fetchImpl = globalThis.fetch) {
   if (problem) return reply(false, problem, 400, wantsJson, env, cors, formId);
 
   const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (env.RECAPTCHA_SECRET) {
-    const ok = await verifyRecaptcha(env.RECAPTCHA_SECRET, sub.system["g-recaptcha-response"], ip, fetchImpl);
-    if (!ok) return reply(false, "Please complete the \"I'm not a robot\" check and try again.", 400, wantsJson, env, cors, formId);
+  if (env.TURNSTILE_SECRET) {
+    const ok = await verifyTurnstile(env.TURNSTILE_SECRET, sub.system["cf-turnstile-response"], ip, fetchImpl);
+    if (!ok) return reply(false, "We couldn't confirm you're not a robot. Please wait for the check above the button to finish and try again.", 400, wantsJson, env, cors, formId);
   } else if (env.ALLOW_NO_CAPTCHA !== "true") {
-    return reply(false, "The form is not configured (missing reCAPTCHA secret). Please email us instead.", 500, wantsJson, env, cors, formId);
+    return reply(false, "The form is not configured (missing Turnstile secret). Please email us instead.", 500, wantsJson, env, cors, formId);
   }
 
   const message = buildEmail(sub, formId, env, ip, request.headers.get("User-Agent") || "");
@@ -133,12 +133,13 @@ export function validate(sub, formId) {
   return null;
 }
 
-async function verifyRecaptcha(secret, token, ip, fetchImpl) {
-  if (!token) return false;
+// Tokens are single-use and expire after 5 minutes; a missing, reused or expired one fails here.
+async function verifyTurnstile(secret, token, ip, fetchImpl) {
+  if (!token || token.length > 2048) return false;
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set("remoteip", ip);
   try {
-    const r = await fetchImpl("https://www.google.com/recaptcha/api/siteverify", { method: "POST", body });
+    const r = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
     const data = await r.json();
     return data.success === true;
   } catch {

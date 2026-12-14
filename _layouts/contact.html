@@ -7,10 +7,49 @@ both office addresses, each with its map, on the right.
   page.form      key in _data/forms.yml to render below the copy (contact page: "contact")
   page.landing   paid-ads landing page: no site header, as on live
   page.offices   show the full-width "Our Offices" band (both locations, directions, maps) under the content
+  page.form_first  the contact page: the form in a card at the top with call/email beside it, the copy below.
+                   The layout renders the form (page.form_heading, page.form_intro), so the content has no form
+                   include; the maps live in the "Our Offices" band instead of the sidebar.
 {%- endcomment -%}
 {%- unless page.landing %}
 {% include page-header.html default_image="/assets/i/contactbg.jpg" section_tabs=true %}
 {%- endunless %}
+{%- if page.form_first %}
+<section class="content contact-lead">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <div class="contact-card" id="contact-form">
+          {% include components/form.html form=page.form stacked=true heading=page.form_heading intro=page.form_intro %}
+        </div>
+      </div>
+      <div class="col-md-5">
+        <aside class="contact-direct" aria-labelledby="contact-direct-heading">
+          <h2 id="contact-direct-heading">Call or Email Us</h2>
+          <p>{{ page.contact.direct_intro | default: "For urgent requests or questions, call us today." }}</p>
+          <ul class="contact-direct-links">
+            <li><a href="tel:{{ site.company.phone_tel }}"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ site.company.phone }}</a></li>
+            <li><a href="mailto:{{ site.company.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ site.company.email }}</a></li>
+          </ul>
+          <h3>Our Offices</h3>
+          {%- for loc in site.data.locations %}
+          <p class="contact-direct-office"><strong>{{ loc.name }}</strong><br>{{ loc.street }}{% if loc.suite %}, {{ loc.suite }}{% endif %}<br>{{ loc.city }}, {{ loc.region }} {{ loc.postal_code }}</p>
+          {%- endfor %}
+          {%- if page.offices %}
+          <p><a href="#offices">Maps and directions</a></p>
+          {%- endif %}
+          {%- if page.contact.notice %}
+          <p class="contact-direct-note">{{ page.contact.notice }}</p>
+          {%- endif %}
+        </aside>
+      </div>
+    </div>
+    <div class="contact-about">
+      {{ content }}
+    </div>
+  </div>
+</section>
+{%- else %}
 <section class="content">
   <div class="container">
     <div class="row">
@@ -31,6 +70,7 @@ both office addresses, each with its map, on the right.
     </div>
   </div>
 </section>
+{%- endif %}
 {%- if page.offices %}
 {% include components/offices.html %}
 {%- endif %}

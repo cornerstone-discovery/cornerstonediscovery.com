@@ -1,5 +1,5 @@
 // Site behaviour, no dependencies (replaces jQuery + bootstrap.js):
-// mobile nav, About Us accordion, testimonial carousel, lazy reCAPTCHA,
+// mobile nav, About Us accordion, testimonial carousel, lazy Turnstile,
 // GA4 key events, and the contact/newsletter/landing-page forms.
 (function () {
   'use strict';
@@ -140,18 +140,29 @@
     track(a.protocol === 'tel:' ? 'click_to_call' : 'click_to_email', { link_url: a.href, page_location: window.location.href });
   });
 
-  // ---- reCAPTCHA: fetch Google's script only once a form is near the viewport or touched
+  // ---- Cloudflare Turnstile: fetch the script only once a form is near the viewport or touched, then render
+  // a widget in each form's .cf-turnstile box. It adds a hidden cf-turnstile-response field for the worker.
   var captchaLoaded = false;
+  window.csdTurnstileReady = function () {
+    $$('.cf-turnstile').forEach(function (box) {
+      if (box.hasAttribute('data-widget-id')) { return; }
+      box.setAttribute('data-widget-id', window.turnstile.render(box, {
+        sitekey: box.getAttribute('data-sitekey'),
+        size: box.getAttribute('data-size') || 'flexible',
+        action: box.getAttribute('data-action') || undefined
+      }));
+    });
+  };
   function loadCaptcha() {
-    if (captchaLoaded || !document.querySelector('.g-recaptcha')) { return; }
+    if (captchaLoaded || !document.querySelector('.cf-turnstile')) { return; }
     captchaLoaded = true;
     var s = document.createElement('script');
-    s.src = 'https://www.google.com/recaptcha/api.js';
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=csdTurnstileReady';
     s.async = true;
     document.head.appendChild(s);
   }
   var forms = $$('form.js-contact-form');
-  if (forms.length && document.querySelector('.g-recaptcha')) {
+  if (forms.length && document.querySelector('.cf-turnstile')) {
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         if (entries.some(function (en) { return en.isIntersecting; })) { loadCaptcha(); io.disconnect(); }
@@ -192,6 +203,12 @@
       status.textContent = msg;
     }
 
+    // a no-JS post that failed comes back to the contact page as ?error=<message>
+    var failed = /[?&]error=([^&]+)/.exec(window.location.search);
+    if (failed && form === forms[0]) {
+      try { show('danger', decodeURIComponent(failed[1].replace(/\+/g, ' '))); } catch (err) { /* malformed query */ }
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -201,9 +218,11 @@
         show('danger', 'Online submissions aren’t switched on yet. Please call (267) 639-6900 or email info@cornerstonediscovery.com.');
         return;
       }
-      if ($('.g-recaptcha', form) && (!window.grecaptcha || !window.grecaptcha.getResponse())) {
+      var captcha = $('.cf-turnstile', form);
+      var token = captcha && $('input[name="cf-turnstile-response"]', captcha);
+      if (captcha && !(token && token.value)) {
         loadCaptcha();
-        show('danger', 'Please check the "I\'m not a robot" box.');
+        show('danger', 'One moment: we\'re still confirming you\'re not a robot. Please try again in a few seconds.');
         return;
       }
       button.disabled = true;
@@ -230,7 +249,9 @@
         })
         .then(function () {
           button.disabled = false;
-          if (window.grecaptcha) { try { window.grecaptcha.reset(); } catch (err) { /* widget not rendered */ } }
+          // a token can be verified only once, so get a fresh one for the next attempt
+          var box = $('.cf-turnstile', form);
+          if (box && window.turnstile) { try { window.turnstile.reset(box.getAttribute('data-widget-id')); } catch (err) { /* widget not rendered */ } }
         });
     });
   });

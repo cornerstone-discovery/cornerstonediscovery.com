@@ -11,23 +11,23 @@ const ENV = {
   THANK_YOU_URL: "https://cornerstonediscovery.com/thank-you/",
   NEWSLETTER_THANK_YOU_URL: "https://cornerstonediscovery.com/thank-you-newsletter/",
   ERROR_URL: "https://cornerstonediscovery.com/contact/",
-  RECAPTCHA_SECRET: "secret",
+  TURNSTILE_SECRET: "secret",
   MAILGUN_API_KEY: "key-123",
 };
 // Field names are the form labels, exactly as rendered from _data/forms.yml
 const CONTACT = [["form_id", "contact"], ["Name", "Jane Lawyer"], ["Company Name", "Firm LLP"], ["Email", "jane@firm.com"],
   ["Phone", "215-555-0100"], ["Message", "Need a phone imaged <b>today</b>."], ["page_url", "https://cornerstonediscovery.com/contact/"],
-  ["g-recaptcha-response", "tok"]];
+  ["cf-turnstile-response", "tok"]];
 const LP = [["form_id", "lp_digital_forensics"], ["First Name", "Sam"], ["Last Name", "Counsel"], ["Firm Name", "Counsel & Co"],
   ["Email", "sam@counsel.com"], ["Needs (Check all that apply)", "Computer Forensics"], ["Needs (Check all that apply)", "Cell Phone Mapping"],
-  ["Notes or Specific Details", "Two laptops."], ["g-recaptcha-response", "tok"]];
-const NEWS = [["form_id", "newsletter"], ["Email", "reader@example.com"], ["g-recaptcha-response", "tok"]];
+  ["Notes or Specific Details", "Two laptops."], ["cf-turnstile-response", "tok"]];
+const NEWS = [["form_id", "newsletter"], ["Email", "reader@example.com"], ["cf-turnstile-response", "tok"]];
 
 function fakeFetch({ captcha = true, mailStatus = 200 } = {}) {
   const calls = [];
   const fn = async (url, init) => {
     calls.push({ url: String(url), init });
-    if (String(url).includes("recaptcha")) return Response.json({ success: captcha });
+    if (String(url).includes("turnstile")) return Response.json({ success: captcha });
     return new Response(mailStatus === 200 ? '{"id":"x"}' : "boom", { status: mailStatus });
   };
   fn.calls = calls;
@@ -50,7 +50,7 @@ test("contact form: verifies captcha, sends one Mailgun message with every field
   assert.deepEqual(await r.json(), { ok: true });
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://cornerstonediscovery.com");
   const [cap, mail] = f.calls;
-  assert.match(cap.url, /recaptcha\/api\/siteverify/);
+  assert.match(cap.url, /^https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/siteverify$/);
   assert.equal(cap.init.body.get("secret"), "secret");
   assert.equal(cap.init.body.get("remoteip"), "203.0.113.9");
   assert.equal(mail.url, "https://api.mailgun.net/v3/mg.cornerstonediscovery.com/messages");
@@ -62,7 +62,7 @@ test("contact form: verifies captcha, sends one Mailgun message with every field
   assert.match(m.get("html"), /&lt;b&gt;today&lt;\/b&gt;/, "message HTML is escaped");
   assert.match(m.get("text"), /^Name: Jane Lawyer\n\nCompany Name: Firm LLP\n\nEmail: jane@firm.com\n\nPhone: 215-555-0100\n\nMessage: /);
   assert.match(m.get("text"), /Sent from: https:\/\/cornerstonediscovery\.com\/contact\//);
-  assert.doesNotMatch(m.get("text"), /g-recaptcha|form_id/);
+  assert.doesNotMatch(m.get("text"), /cf-turnstile|form_id/);
 });
 
 test("landing-page form: first/last name and multi-select checkboxes", async () => {
@@ -93,7 +93,7 @@ test("failed captcha is rejected and nothing is sent", async () => {
 
 test("missing captcha token never reaches Mailgun", async () => {
   const f = fakeFetch();
-  const r = await handle(post(without(CONTACT, "g-recaptcha-response")), ENV, f);
+  const r = await handle(post(without(CONTACT, "cf-turnstile-response")), ENV, f);
   assert.equal(r.status, 400);
   assert.equal(f.calls.length, 0);
 });
@@ -138,7 +138,7 @@ test("Mailgun failure is reported, not swallowed", async () => {
 });
 
 test("refuses to run without a captcha secret unless explicitly allowed", async () => {
-  const { RECAPTCHA_SECRET, ...noSecret } = ENV;
+  const { TURNSTILE_SECRET, ...noSecret } = ENV;
   assert.equal((await handle(post(CONTACT), noSecret, fakeFetch())).status, 500);
   assert.equal((await handle(post(CONTACT), { ...noSecret, ALLOW_NO_CAPTCHA: "true" }, fakeFetch())).status, 200);
 });
@@ -154,7 +154,7 @@ test("CORS preflight and non-POST", async () => {
 test("JSON bodies (with arrays) work, and EU region uses the EU API host", async () => {
   const f = fakeFetch();
   const body = { form_id: "lp_digital_forensics", "First Name": "Sam", "Last Name": "C", Email: "s@c.com",
-    "Needs (Check all that apply)": ["A", "B"], "g-recaptcha-response": "t" };
+    "Needs (Check all that apply)": ["A", "B"], "cf-turnstile-response": "t" };
   const req = new Request("https://worker.test/", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
   const r = await handle(req, { ...ENV, MAILGUN_REGION: "eu" }, f);
   assert.equal(r.status, 200);
