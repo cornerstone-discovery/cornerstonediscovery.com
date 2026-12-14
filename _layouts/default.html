@@ -10,5 +10,6 @@
 {% include footer.html %}
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 {%- if site.versions_both %}{% include version-switcher.html %}{% endif %}
+{%- if page.layout == "home" %}{% unless jekyll.environment == "production" and site.url == site.canonical_url %}{% include hero-switcher.html %}{% endunless %}{% endif %}
 </body>
 </html>

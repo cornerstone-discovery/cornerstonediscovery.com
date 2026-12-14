@@ -13,10 +13,13 @@ The home page carries four heroes and shows each visitor one of them.
 
 * The text for each variant is `hero.a` to `hero.d` in the front matter of `index.html`; the markup is in
   `_layouts/home.html`; the styles are under "home hero A/B test" in `_sass/_site.scss`.
-* A script in the `<head>` (`_includes/head.html`, home page only) picks a variant at random on a visitor's
+* On the live site, a script in the `<head>` (`_includes/head.html`, home page only) picks a variant at random on a visitor's
   first visit, remembers it in `localStorage` (`csd-hero`), and sets `html[data-hero]` before the page paints, so
   there is no flash of another variant. Without JavaScript, visitors get **b**.
-* `?hero=a` (b, c, d) shows a variant for preview. It is not remembered and not reported.
+* `?hero=a` (b, c, d) shows a variant on the live site without remembering or reporting it.
+* **Preview and local builds are not random.** They show a **Hero: A B C D** switcher in the bottom-right corner
+  (`_includes/hero-switcher.html`), open on A, remember the last pick, and keep it in the URL (`?hero=c`) so a
+  link to one variant can be shared. The switcher is never built for the real domain.
 * The page's `<h1>` is the first heading of the copy further down, the same for every variant; the hero
   headlines are `<div class="h1">`.
 
@@ -43,5 +46,5 @@ Give it enough traffic before calling it: a few hundred users per variant at the
 ## Ending the test
 
 Keep the winner's block in `_layouts/home.html` and its text in `index.html`, delete the other three, the
-`.hv` rules, the `<head>` script, the `hero_variant` lines in `_includes/analytics-head.html` and
+`.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
 `assets/js/site.js`, and this file.
