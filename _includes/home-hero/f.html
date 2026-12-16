@@ -1,29 +1,23 @@
 {%- comment -%}
-Home hero F, "In Their Words" (docs/HERO-TEST.md; styles .wd- in _sass/_hero-f.scss). The hero is a client's own
-sentence, set large in Roboto Slab, the face the site already uses for pull quotes, between two turquoise
-hairlines like .pullquote. Beside it, the other thing the legal community has said about us: the Best of 2025
-badge. The speaker comes from _data/testimonials.yml (matched by name below); the sentence shown is the first
-sentence of that testimonial, so if the testimonial is edited or removed, update or replace it here.
+Home hero F, "The Trace" (docs/HERO-TEST.md; styles .tr- in _sass/_hero-f.scss). The headline runs across the
+top of a white field at full size. Under it a narrow column of copy sits beside a wide photograph of a lifted
+fingerprint (uploads/2021/02/immo-wegmann-5PqBCWUtYbo-unsplash-1568x1039-1.jpg, already on the blog) that runs
+off the right edge of the window. The photograph is black and white, so the only colours on the page are the
+Brand Guide's. The headline is a div.h1 because the page's real <h1> is in the copy further down.
 {%- endcomment %}
-{%- assign t = site.data.testimonials | where: "name", "Joe H. Tucker" | first %}
 <div class="hv hv-f">
-  <div class="wd">
-    <div class="wd-main">
-      <figure class="wd-quote">
-        <blockquote>I won&rsquo;t consider going to trial <br>without Cornerstone Discovery <br>on my team.</blockquote>
-        <figcaption><b>{{ t.name }}</b> <span class="wd-role">{{ t.title | downcase }}</span>, {{ t.org }}</figcaption>
-      </figure>
-      <a class="wd-award" href="#awards">
-        <img src="{{ page.awards.badge | relative_url }}" width="194" height="190" alt="{{ page.awards.badge_alt }}" data-no-webp decoding="async">
-        <span><b>Voted #1 in Digital Forensics</b> The Legal Intelligencer, Best of 2025</span>
-      </a>
-    </div>
-    <div class="wd-foot">
-      <p class="wd-lead">Digital forensics, <span class="wd-nb">e-Discovery</span>, litigation support, and trial support for criminal and civil matters, from one team in Philadelphia.</p>
-      <div class="wd-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary wd-btn">Contact Us Today</a>
-        <span class="wd-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
+  <div class="tr">
+    <div class="h1 tr-h">Every device <br>leaves a trace.</div>
+    <div class="tr-row">
+      <div class="tr-copy">
+        <p class="tr-sub">Digital forensics, <span class="tr-nb">e-Discovery</span>, litigation support, and trial support</p>
+        <p class="tr-lead">Phones, computers, and cloud accounts keep a record of what happened and when. We preserve it, examine it, and testify to what it shows.</p>
+        <div class="tr-cta">
+          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary tr-btn">Contact Us Today</a>
+          <span class="tr-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
+        </div>
       </div>
+      <div class="tr-photo" role="img" aria-label="A fingerprint lifted from a dark, scratched surface"></div>
     </div>
   </div>
 </div>

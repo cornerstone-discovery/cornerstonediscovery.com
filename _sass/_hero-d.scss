@@ -1,60 +1,67 @@
 // ==========================================================================
 // Home hero D, "On the Bench" (_includes/home-hero/d.html, docs/HERO-TEST.md). Every rule is scoped to
-// html[data-hero="d"]. A hard split: solid navy panel with the headline, and the hard-drive exam photograph
+// html[data-hero="d"]. A hard split: a white panel with the headline, and the hard-drive exam photograph
 // in its own colours (no tint, no overlay) running to the right edge of the window. The photograph is the
 // generated WebP sibling of uploads/2021/04/shutterstock_1508063492.jpg and loads only while D is showing.
+//
+// Colour and type follow the Brand Guide (Brand Guides/CD_BrandGuide.pdf, pages 6 and 11) and nothing else:
+// navy 213645, slate 335166, turquoise 50c5dc, lime 8bc53f, cool a9ccce, on white; body text #333.
+// Headline: Roboto Condensed bold, all caps, tight leading, navy. Navy is used as a band (the header) only.
 // ==========================================================================
 $navy: #213645;
-$lime: #8bc53f;
+$slate: #335166;
 $turq: #50c5dc;
+$lime: #8bc53f;
+$cool: #a9ccce;
+$text: #333;
 $split: 47%;          // where the photograph starts, as a share of the container
 
-html[data-hero="d"] .jumbotron { background: $navy; background-attachment: scroll; }
+html[data-hero="d"] .jumbotron { background: #fff; background-attachment: scroll; overflow-x: clip; }
 html[data-hero="d"] .jumbotron .titlebg { background: none; }
-// the header sits on the navy, closed by one hairline that the photograph hangs from
-html[data-hero="d"] .jumbotron .main-nav-top { background: none; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+// the header is a navy band, as on the guide's booth and postcard; the contact bar above it is slate
+html[data-hero="d"] .jumbotron .main-nav-top { background: $navy; }
+html[data-hero="d"] .jumbotron .topcontactbar { background: $slate; }
 
 html[data-hero="d"] .bn { position: relative; }
 html[data-hero="d"] .bn-copy { width: $split; padding: 62px 56px 0 0; }
 
 html[data-hero="d"] .jumbotron .bn-h {
   margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 72px; line-height: 1;
-  letter-spacing: -.005em; text-transform: uppercase; color: #fff; text-shadow: none;
-  // the second sentence drops to the light weight: the same pairing as the site's card titles
-  span { display: block; font-weight: 300; color: #fff; }
+  letter-spacing: -.005em; text-transform: uppercase; color: $navy; text-shadow: none;
+  span { display: block; color: $slate; }
 }
 html[data-hero="d"] .jumbotron .bn-lead {
-  max-width: 30em; margin: 26px 0 0; font: 300 19px/1.55 'Roboto', sans-serif; color: rgba(255, 255, 255, .86);
+  max-width: 30em; margin: 26px 0 0; font-weight: 400; font-size: 17px; line-height: 1.6; color: $text;
 }
-html[data-hero="d"] .bn-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
+html[data-hero="d"] .bn-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
 html[data-hero="d"] .jumbotron .bn-btn { margin: 0; padding: 14px 34px; font-size: 18px; letter-spacing: .03em; }
 html[data-hero="d"] .bn-tel {
-  font: 400 16px/1.2 'Roboto', sans-serif; color: rgba(255, 255, 255, .78);
-  a { margin-left: 3px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .5); }
-  a:hover, a:focus { color: $turq; border-color: $turq; text-decoration: none; }
+  font-size: 16px; line-height: 1.2; color: $text;
+  a { margin-left: 3px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: $navy; border-bottom: 2px solid $turq; }
+  a:hover, a:focus { color: $navy; border-color: $lime; text-decoration: none; }
 }
 
 // the award: the real badge, small, with a plain credit beside it
 html[data-hero="d"] .bn-award {
   display: flex; align-items: center; gap: 16px; margin-top: 44px; padding: 18px 0 22px;
-  border-top: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78);
-  font: 400 14px/1.4 'Roboto', sans-serif;
+  border-top: 1px solid $cool; color: $text; font-weight: 400; font-size: 14px; line-height: 1.4;
   img { flex: none; width: 58px; height: auto; }
-  b { display: block; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
-  &:hover, &:focus { color: #fff; text-decoration: none; }
-  &:hover b, &:focus b { color: $lime; }
+  b { display: block; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; color: $navy; }
+  &:hover, &:focus { color: $text; text-decoration: none; }
+  &:hover b, &:focus b { color: $slate; }
 }
 
 // the photograph: from the split to the right edge of the window, the full height of the hero
 html[data-hero="d"] .bn-photo {
   position: absolute; top: 0; bottom: 0; left: $split; right: calc((100% - 100vw) / 2);
-  background: #cfd5d6 url(../../uploads/2021/04/shutterstock_1508063492.webp) no-repeat 62% 50% / cover;
+  background: $cool url(../../uploads/2021/04/shutterstock_1508063492.webp) no-repeat 62% 50% / cover;
 }
+// D ends on a photograph and a white panel, so a cool hairline closes it against the white section below
+html[data-hero="d"] .jumbotron { border-bottom: 1px solid $cool; }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   html[data-hero="d"] .bn-copy { padding: 60px 40px 0 0; }
   html[data-hero="d"] .jumbotron .bn-h { font-size: 58px; }
-  html[data-hero="d"] .jumbotron .bn-lead { font-size: 17px; }
   html[data-hero="d"] .bn-award { margin-top: 44px; }
 }
 
