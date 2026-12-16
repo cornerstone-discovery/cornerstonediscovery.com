@@ -51,6 +51,7 @@ company:
   maps_link: https://www.google.com/maps/search/?api=1&query=Cornerstone+Discovery+4775+League+Island+Blvd+Philadelphia+PA+19112
   founded: 2005
   logo: /assets/i/cornerstonediscoveryREV.png
+  logo_svg: /assets/i/cornerstonediscoveryREV.svg   # header logo (vector; the PNGs stay for schema/share)
 social:
   x: https://x.com/YourCaseNow
   x_handle: YourCaseNow
