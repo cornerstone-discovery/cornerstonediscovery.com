@@ -1,0 +1,3 @@
+// Home hero F (_includes/home-hero/f.html, docs/HERO-TEST.md). Scope every rule under html[data-hero="f"]:
+// the <head> script sets it before first paint, and tools/purge-css.mjs keeps every selector that mentions data-hero.
+html[data-hero="f"] .hero-stub { padding: 80px 0 120px; color: #fff; text-align: center; }

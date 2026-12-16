@@ -1,0 +1,130 @@
+// ==========================================================================
+// Home hero B, "Index" (_includes/home-hero/b.html, docs/HERO-TEST.md). Every rule is scoped under
+// html[data-hero="b"]: the <head> script sets it before first paint, and tools/purge-css.mjs keeps every
+// selector that mentions data-hero.
+// A solid navy header, then a paper field set on the Bootstrap container: headline left (7 of 12), the services
+// as a numbered index right (5 of 12), a ruled row of four facts at the foot. Hairline rules, one lime accent.
+// ==========================================================================
+$ixb-navy: #213645;
+$ixb-slate: #335166;
+$ixb-ink: #4a5d6b;
+$ixb-lime: #8bc53f;
+$ixb-rule: rgba(33, 54, 69, .16);
+$ixb-paper: #fff;
+
+html[data-hero="b"] {
+  .jumbotron { background: $ixb-paper; background-attachment: scroll; color: $ixb-navy; }
+  .jumbotron .titlebg { background: none; }
+  .main-nav-top { background: $ixb-navy; }
+  .site-nav-link { text-shadow: none; }
+
+  .ix { padding: 34px 0 0; font-family: 'Roboto', sans-serif; }
+
+  // kicker: a small rule of labels across the top of the grid
+  .ix-kicker {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 28px;
+    padding-bottom: 14px; border-bottom: 1px solid $ixb-rule;
+    font: 700 12px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: $ixb-slate;
+  }
+  .ix-kicker-mark { width: 10px; height: 10px; background: $ixb-lime; margin-right: -14px; }
+  .ix-kicker-end { margin-left: auto; }
+
+  .ix-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 70px; padding: 54px 0 56px; }
+
+  .ix-title {
+    margin: 0; color: $ixb-navy; text-shadow: none; text-transform: none;
+    font: 700 76px/.98 'Roboto Condensed', sans-serif; letter-spacing: -.012em;
+    span { display: block; }
+  }
+  .ix-title-b { font-weight: 300; color: $ixb-slate; }
+  .ix-intro { margin: 34px 0 0; max-width: 33em; font-size: 19px; line-height: 1.6; font-weight: 400; color: $ixb-ink; }
+  .ix-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 38px; }
+  .ix-btn { margin: 0; padding: 15px 30px; font: 700 17px/1 'Roboto Condensed', sans-serif; letter-spacing: .04em; text-transform: uppercase; border-radius: 0; }
+  .ix-phone {
+    color: $ixb-slate; font-size: 16px; font-weight: 400;
+    b { color: $ixb-navy; font-weight: 700; }
+    &:hover, &:focus { color: $ixb-navy; text-decoration: none; b { text-decoration: underline; text-underline-offset: 3px; } }
+  }
+
+  // the index
+  .ix-index { align-self: end; }
+  .ix-index-label {
+    padding-bottom: 12px;
+    font: 700 12px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: $ixb-slate;
+  }
+  .ix-index ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid $ixb-rule; }
+  .ix-index li { border-top: 1px solid $ixb-rule; }
+  .ix-index a {
+    position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 28px; grid-template-areas: "n name arrow" ". desc arrow";
+    gap: 4px 0; align-items: baseline; padding: 17px 0 18px; color: $ixb-navy;
+    &:hover, &:focus { text-decoration: none; }
+    // a lime bar grows down the left edge on hover
+    &::before { content: ''; position: absolute; left: -20px; top: 17px; bottom: 18px; width: 3px; background: $ixb-lime; transform: scaleY(0); transform-origin: top; transition: transform .25s ease; }
+    &:hover::before, &:focus-visible::before { transform: scaleY(1); }
+    &:hover .ix-arrow, &:focus-visible .ix-arrow { transform: translateX(5px); color: $ixb-navy; }
+  }
+  .ix-n { grid-area: n; font: 700 14px/1 'Roboto Condensed', sans-serif; letter-spacing: .06em; color: $ixb-slate; font-variant-numeric: tabular-nums; }
+  .ix-name { grid-area: name; font: 400 27px/1.1 'Roboto Condensed', sans-serif; }
+  .ix-desc { grid-area: desc; font-weight: 400; font-size: 15px; line-height: 1.5; color: $ixb-ink; }
+  .ix-arrow { grid-area: arrow; align-self: center; justify-self: end; color: $ixb-slate; transition: transform .25s ease, color .25s ease; }
+
+  // facts along the foot
+  .ix-facts {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0;
+    border-top: 1px solid $ixb-navy;
+    > div { padding: 20px 28px 36px 0; }
+    > div + div { padding-left: 28px; border-left: 1px solid $ixb-rule; }
+    dt { font: 700 30px/1 'Roboto Condensed', sans-serif; color: $ixb-navy; letter-spacing: -.005em; }
+    dd { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: $ixb-ink; }
+  }
+
+  // 992-1199: the 970px container
+  @media (max-width: 1199px) {
+    .ix-grid { gap: 0 48px; padding: 52px 0 60px; }
+    .ix-title { font-size: 62px; }
+    .ix-intro { font-size: 18px; }
+    .ix-name { font-size: 24px; }
+  }
+  // tablet: the index drops under the headline, the facts go two by two
+  @media (max-width: 991px) {
+    .ix { padding-top: 30px; }
+    .ix-grid { grid-template-columns: minmax(0, 1fr); padding: 44px 0 52px; }
+    .ix-title { font-size: 64px; }
+    .ix-index { margin-top: 52px; }
+    .ix-index a::before { left: -14px; }
+    .ix-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      > div:nth-child(3) { padding-left: 0; border-left: 0; }
+      > div:nth-child(n+3) { border-top: 1px solid $ixb-rule; }
+      > div { padding-bottom: 28px; }
+    }
+  }
+  @media (max-width: 767px) {
+    .ix-kicker { gap: 6px 18px; font-size: 11px; letter-spacing: .14em; }
+    .ix-kicker-mark { margin-right: -8px; }
+    .ix-kicker span:nth-child(3) { display: none; }
+    .ix-grid { padding: 34px 0 40px; }
+    .ix-title { font-size: 44px; line-height: 1; }
+    .ix-intro { margin-top: 22px; font-size: 17px; }
+    .ix-actions { margin-top: 28px; }
+    .ix-btn { width: 100%; text-align: center; }
+    .ix-phone { width: 100%; text-align: center; }
+    .ix-index { margin-top: 44px; }
+    .ix-index a { grid-template-columns: 32px minmax(0, 1fr) 24px; padding: 16px 0 17px; &::before { display: none; } }
+    .ix-name { font-size: 22px; }
+    .ix-desc { font-size: 14px; }
+    .ix-facts {
+      > div { padding: 18px 14px 22px 0; }
+      > div + div { padding-left: 14px; }
+      > div:nth-child(3) { padding-left: 0; }
+      dt { font-size: 24px; }
+      dd { font-size: 13px; }
+    }
+  }
+  @media (max-width: 374px) {
+    .ix-title { font-size: 38px; }
+  }
+}
+
+// B's index already lists the four services with links, so the service cards under the hero would repeat it.
+html[data-hero="b"] .services-section { display: none; }

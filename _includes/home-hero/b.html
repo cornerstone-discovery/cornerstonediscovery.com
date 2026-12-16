@@ -1,110 +1,44 @@
 {%- comment -%}
-Home hero B, "The Evidence Report" (docs/HERO-TEST.md; styles .dx- in _sass/_hero-test.scss). Headline and CTAs on
-the left; on the right an examiner's report card walks through the chain of custody (Collect, Process, Review,
-Present), and the Best of 2025 award is the seal stamped on it. The card's details are illustrative and hidden
-from screen readers. The motion plays once (about 1.5 s); the script below drops it afterwards so a resize can't
-replay it, and re-arms it when the preview switcher brings B back.
-{%- endcomment %}
-<div class="hv hv-b">
-  <div class="dx">
-    <div class="dx-copy">
-      <p class="dx-eyebrow"><span class="dx-eyebrow-mark" aria-hidden="true"></span>Digital Forensics<span class="dx-sep" aria-hidden="true">/</span>e-Discovery<span class="dx-sep" aria-hidden="true">/</span>Trial Support</p>
-      <div class="h1 dx-headline"><span class="dx-line">Evidence that</span> <span class="dx-line dx-hl">holds up</span> <span class="dx-line">in court.</span></div>
-      <p class="dx-lead">Certified forensic examiners, e-Discovery specialists, and trial technicians for criminal and civil matters. Serving attorneys nationwide from Philadelphia since 2005.</p>
-      <div class="dx-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary dx-btn">Discuss Your Case <span class="dx-arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="#services" class="dx-btn-ghost">Explore Our Services</a>
-      </div>
-      <p class="dx-phone">Or call <a href="tel:+12676396900">(267) 639-6900</a></p>
-      <p class="dx-creds"><span class="dx-creds-label">Certified examiners</span><span class="dx-chip">EnCE</span><span class="dx-chip">ACE</span><span class="dx-chip">CFCE</span><span class="dx-chip">CCE</span><span class="dx-chip">CCME</span></p>
-    </div>
-
-    <div class="dx-stage">
-      <div class="dx-report" role="group" aria-label="How we handle your evidence">
-        <div class="dx-scan" aria-hidden="true"></div>
-        <div class="dx-r-head">
-          <span class="dx-r-kicker"><span class="dx-r-logo" aria-hidden="true"></span>Examiner&rsquo;s Report</span>
-        </div>
-
-        <div class="dx-r-title" aria-hidden="true">
-          <span><span class="dx-r-label">Case File</span><span class="dx-r-ref">Your Matter</span></span>
-          <span class="dx-pill"><span class="dx-pill-dot"></span><span class="dx-pill-txt"><span class="dx-pill-wait">Verifying</span><span class="dx-pill-done">Verified</span></span></span>
-        </div>
-
-        <dl class="dx-r-meta" aria-hidden="true">
-          <div><dt>Matter</dt><dd>Criminal &amp; Civil</dd></div>
-          <div><dt>Jurisdiction</dt><dd>PA, NJ, NY, DE</dd></div>
-          <div><dt>Examiner</dt><dd>Certified</dd></div>
-        </dl>
-
-        <div class="dx-r-hash" aria-hidden="true">
-          <span class="dx-r-label">Evidence ID <i>SHA-256</i></span>
-          <span class="dx-hash">3f9a c21e 07b4 <span class="dx-hx">d58e a6f1 </span><b>&middot;&middot;&middot;</b> 9c1d 6a20</span>
-          <span class="dx-match"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Match</span>
-        </div>
-
-        <div class="dx-r-sub" aria-hidden="true"><span class="dx-r-label">Chain of Custody</span><span class="dx-r-rule"></span></div>
-        <ol class="dx-steps">
-          <li class="dx-step" style="--i:0">
-            <span class="dx-node" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l2.9 2.9 6.1-6.3"/></svg></span>
-            <span class="dx-step-body"><span class="dx-step-name">Collect</span><span class="dx-step-desc">Phones, computers, and cloud data, forensically imaged</span></span>
-            <span class="dx-tag" aria-hidden="true">Verified</span>
-          </li>
-          <li class="dx-step" style="--i:1">
-            <span class="dx-node" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l2.9 2.9 6.1-6.3"/></svg></span>
-            <span class="dx-step-body"><span class="dx-step-name">Process</span><span class="dx-step-desc">Processed, indexed, and analyzed under the EDRM</span></span>
-            <span class="dx-tag" aria-hidden="true">Verified</span>
-          </li>
-          <li class="dx-step" style="--i:2">
-            <span class="dx-node" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l2.9 2.9 6.1-6.3"/></svg></span>
-            <span class="dx-step-body"><span class="dx-step-name">Review</span><span class="dx-step-desc">Managed document review in Junto</span></span>
-            <span class="dx-tag" aria-hidden="true">Verified</span>
-          </li>
-          <li class="dx-step dx-step-now" style="--i:3">
-            <span class="dx-node" aria-hidden="true"><span class="dx-node-core"></span></span>
-            <span class="dx-step-body"><span class="dx-step-name">Present</span><span class="dx-step-desc">Expert testimony and trial presentation</span></span>
-            <span class="dx-tag" aria-hidden="true">Court-Ready</span>
-          </li>
-        </ol>
-
-        <div class="dx-r-foot" aria-hidden="true">
-          <span class="dx-barcode"></span>
-          <span class="dx-sign"><span class="dx-sign-line"></span>Certified Forensic Examiner</span>
-        </div>
-      </div>
-
-      <a class="dx-seal" href="#awards" aria-label="Voted #1 in Digital Forensics, The Legal Intelligencer Best of 2025. See our awards.">
-        <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-          <defs>
-            <path id="dx-ring" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/>
-            <radialGradient id="dx-emboss" cx="35%" cy="28%" r="80%">
-              <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
-              <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-              <stop offset="1" stop-color="#0e1a23" stop-opacity=".28"/>
-            </radialGradient>
-          </defs>
-          <polygon points="80.0,1.0 84.2,5.6 88.8,1.5 92.5,6.6 97.6,3.0 100.6,8.4 106.1,5.4 108.5,11.2 114.3,8.8 116.0,14.8 122.0,13.1 123.1,19.2 129.3,18.2 129.6,24.4 135.9,24.1 135.6,30.4 141.8,30.7 140.8,36.9 146.9,38.0 145.2,44.0 151.2,45.7 148.8,51.5 154.6,53.9 151.6,59.4 157.0,62.4 153.4,67.5 158.5,71.2 154.4,75.8 159.0,80.0 154.4,84.2 158.5,88.8 153.4,92.5 157.0,97.6 151.6,100.6 154.6,106.1 148.8,108.5 151.2,114.3 145.2,116.0 146.9,122.0 140.8,123.1 141.8,129.3 135.6,129.6 135.9,135.9 129.6,135.6 129.3,141.8 123.1,140.8 122.0,146.9 116.0,145.2 114.3,151.2 108.5,148.8 106.1,154.6 100.6,151.6 97.6,157.0 92.5,153.4 88.8,158.5 84.2,154.4 80.0,159.0 75.8,154.4 71.2,158.5 67.5,153.4 62.4,157.0 59.4,151.6 53.9,154.6 51.5,148.8 45.7,151.2 44.0,145.2 38.0,146.9 36.9,140.8 30.7,141.8 30.4,135.6 24.1,135.9 24.4,129.6 18.2,129.3 19.2,123.1 13.1,122.0 14.8,116.0 8.8,114.3 11.2,108.5 5.4,106.1 8.4,100.6 3.0,97.6 6.6,92.5 1.5,88.8 5.6,84.2 1.0,80.0 5.6,75.8 1.5,71.2 6.6,67.5 3.0,62.4 8.4,59.4 5.4,53.9 11.2,51.5 8.8,45.7 14.8,44.0 13.1,38.0 19.2,36.9 18.2,30.7 24.4,30.4 24.1,24.1 30.4,24.4 30.7,18.2 36.9,19.2 38.0,13.1 44.0,14.8 45.7,8.8 51.5,11.2 53.9,5.4 59.4,8.4 62.4,3.0 67.5,6.6 71.2,1.5 75.8,5.6" fill="#8bc53f"/>
-          <polygon points="80.0,1.0 84.2,5.6 88.8,1.5 92.5,6.6 97.6,3.0 100.6,8.4 106.1,5.4 108.5,11.2 114.3,8.8 116.0,14.8 122.0,13.1 123.1,19.2 129.3,18.2 129.6,24.4 135.9,24.1 135.6,30.4 141.8,30.7 140.8,36.9 146.9,38.0 145.2,44.0 151.2,45.7 148.8,51.5 154.6,53.9 151.6,59.4 157.0,62.4 153.4,67.5 158.5,71.2 154.4,75.8 159.0,80.0 154.4,84.2 158.5,88.8 153.4,92.5 157.0,97.6 151.6,100.6 154.6,106.1 148.8,108.5 151.2,114.3 145.2,116.0 146.9,122.0 140.8,123.1 141.8,129.3 135.6,129.6 135.9,135.9 129.6,135.6 129.3,141.8 123.1,140.8 122.0,146.9 116.0,145.2 114.3,151.2 108.5,148.8 106.1,154.6 100.6,151.6 97.6,157.0 92.5,153.4 88.8,158.5 84.2,154.4 80.0,159.0 75.8,154.4 71.2,158.5 67.5,153.4 62.4,157.0 59.4,151.6 53.9,154.6 51.5,148.8 45.7,151.2 44.0,145.2 38.0,146.9 36.9,140.8 30.7,141.8 30.4,135.6 24.1,135.9 24.4,129.6 18.2,129.3 19.2,123.1 13.1,122.0 14.8,116.0 8.8,114.3 11.2,108.5 5.4,106.1 8.4,100.6 3.0,97.6 6.6,92.5 1.5,88.8 5.6,84.2 1.0,80.0 5.6,75.8 1.5,71.2 6.6,67.5 3.0,62.4 8.4,59.4 5.4,53.9 11.2,51.5 8.8,45.7 14.8,44.0 13.1,38.0 19.2,36.9 18.2,30.7 24.4,30.4 24.1,24.1 30.4,24.4 30.7,18.2 36.9,19.2 38.0,13.1 44.0,14.8 45.7,8.8 51.5,11.2 53.9,5.4 59.4,8.4 62.4,3.0 67.5,6.6 71.2,1.5 75.8,5.6" fill="url(#dx-emboss)"/>
-          <circle cx="80" cy="80" r="70" fill="none" stroke="#213645" stroke-opacity=".55" stroke-width="1.2"/>
-          <circle cx="80" cy="80" r="44" fill="none" stroke="#213645" stroke-opacity=".55" stroke-width="1.2"/>
-          <circle cx="80" cy="80" r="41" fill="#213645" fill-opacity=".08"/>
-          <text class="dx-seal-ring" fill="#14232e"><textPath href="#dx-ring" textLength="352" lengthAdjust="spacing">THE LEGAL INTELLIGENCER &#183; BEST OF 2025 &#183;</textPath></text>
-          <text x="80" y="66" text-anchor="middle" class="dx-seal-sm" fill="#14232e">VOTED</text>
-          <text x="80" y="95" text-anchor="middle" class="dx-seal-big" fill="#14232e">#1</text>
-          <text x="80" y="109" text-anchor="middle" class="dx-seal-xs" fill="#14232e">DIGITAL</text>
-          <text x="80" y="118" text-anchor="middle" class="dx-seal-xs" fill="#14232e">FORENSICS</text>
-        </svg>
-      </a>
-    </div>
+Home hero B, "Index" (docs/HERO-TEST.md; styles in _sass/_hero-b.scss). The light one: a solid navy header over
+a paper hero set like an annual report. A two-weight headline on the left, the four practices as a numbered
+table of contents on the right, and four plain facts along the bottom. No photograph; the lime button is the
+only colour. The headline is a div.h1 because the page's real <h1> is in the copy further down.
+{%- endcomment -%}
+{%- assign ix_desc = "Collection, examination, and expert testimony for phones, computers, and cloud accounts.|Processing, hosting, and review, including our own Junto review platform.|Graphics, scanning, printing, and evidence storage for your case team.|Certified trial technicians who build and run your presentation in court." | split: "|" %}
+<div class="hv hv-b ix">
+  <div class="ix-kicker">
+    <span class="ix-kicker-mark" aria-hidden="true"></span>
+    <span>Litigation support</span>
+    <span>Philadelphia and nationwide</span>
+    <span class="ix-kicker-end">Since 2005</span>
   </div>
+  <div class="ix-grid">
+    <div class="ix-lead">
+      <div class="h1 ix-title"><span class="ix-title-a">From the first device</span> <span class="ix-title-b">to the final exhibit.</span></div>
+      <p class="ix-intro">Certified forensic examiners, e-Discovery specialists, and trial technicians working for attorneys on criminal and civil matters. One team, from collection to the courtroom.</p>
+      <div class="ix-actions">
+        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ix-btn">Contact Us Today!</a>
+        <a href="tel:{{ site.company.phone_tel }}" class="ix-phone">or call <b>{{ site.company.phone }}</b></a>
+      </div>
+    </div>
+    <nav class="ix-index" aria-label="Our services">
+      <div class="ix-index-label">Our services</div>
+      <ol>
+        {%- for svc in site.data.services %}
+        <li><a href="{{ svc.url | relative_url }}">
+          <span class="ix-n">{{ forloop.index | prepend: "0" }}</span>
+          <span class="ix-name">{{ svc.title }}</span>
+          <span class="ix-desc">{{ ix_desc[forloop.index0] }}</span>
+          <svg class="ix-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+  </div>
+  <dl class="ix-facts">
+    <div><dt>#1</dt><dd>in Digital Forensics, The Legal Intelligencer Best&nbsp;of&nbsp;2025</dd></div>
+    <div><dt>2005</dt><dd>founded in Philadelphia, now working with attorneys nationwide</dd></div>
+    <div><dt>Court-tested</dt><dd>our examiners have testified as experts in state and federal courts</dd></div>
+    <div><dt>Two offices</dt><dd>The Navy Yard, Philadelphia, and our forensic lab in Aston, PA</dd></div>
+  </dl>
 </div>
-<script>(function () {
-  var root = document.documentElement, d = document.querySelector('.dx'), t;
-  if (!d) { return; }
-  function arm() {
-    clearTimeout(t); d.classList.remove('dx-done');
-    if (root.getAttribute('data-hero') === 'b') { t = setTimeout(function () { d.classList.add('dx-done'); }, 2400); }
-  }
-  new MutationObserver(arm).observe(root, { attributes: true, attributeFilter: ['data-hero'] });
-  arm();
-})();</script>

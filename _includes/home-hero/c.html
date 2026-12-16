@@ -1,64 +1,24 @@
 {%- comment -%}
-Home hero C, "In the Lab" (docs/HERO-TEST.md; styles .lab- in _sass/_hero-test.scss). Chip-off footage from our
-own lab in a navy duotone behind an editorial headline, with the award as a slowly turning medallion. The
-footage layer (_includes/home-hero/c-media.html) sits behind the nav as the first child of .jumbotron. The
-script loads the video only from 768px up, only while C shows, and never under reduced motion; phones and
-reduced motion get the still. The Pause button stops the video, the medallion, and the pulse.
-{%- endcomment %}
-<div class="hv hv-c">
-  <div class="lab-hero">
-    <div class="lab-copy">
-      <p class="lab-eyebrow">Philadelphia <span aria-hidden="true">/</span> Serving attorneys since 2005</p>
-      <div class="h1 lab-title"><span class="lab-title-1">From the Chip</span> <span class="lab-title-2">to the Courtroom<span class="lab-dot">.</span></span></div>
-      <span class="lab-rule" aria-hidden="true"></span>
-      <p class="lab-lead">Certified forensic examiners, e-Discovery specialists, and trial technicians for criminal and civil matters in PA, NJ, NY, DE, and nationwide.</p>
-      <div class="lab-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary lab-btn">Discuss Your Case <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
-        <a href="#services" class="lab-ghost">Explore Our Services</a>
-      </div>
+Home hero C, "Courtroom" (docs/HERO-TEST.md; styles in _sass/_hero-c.scss). The dark one: the courtroom
+photograph full bleed, left as it is where the gavel sits and shaded navy only behind the type on the right.
+The award is the line over the headline; the four services run along the foot of the hero as a ruled strip.
+On phones the photograph becomes a band of its own above the type rather than sitting behind it.
+The headline is a div.h1 because the page's real <h1> is in the copy further down.
+{%- endcomment -%}
+<div class="hv hv-c ct">
+  <div class="ct-photo" aria-hidden="true"></div>
+  <div class="ct-body">
+    <p class="ct-credit"><span class="ct-credit-rule" aria-hidden="true"></span>Voted #1 in Digital Forensics <span class="ct-credit-src">The Legal Intelligencer, Best of 2025</span></p>
+    <div class="h1 ct-title">Built for the day it goes to trial.</div>
+    <p class="ct-intro">Forensic examinations, e-Discovery, and courtroom presentation for criminal and civil cases. Our examiners testify to their findings, and our trial technicians are at the table when the exhibits go up.</p>
+    <div class="ct-actions">
+      <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ct-btn">Contact Us Today!</a>
+      <a href="{{ '/trial-support/' | relative_url }}" class="ct-more">How we support trial<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
     </div>
-    <a class="lab-medal" href="#awards">
-      <svg class="lab-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <defs><path id="lab-ring-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
-        <circle cx="100" cy="100" r="99" class="lab-ring-edge"/>
-        <circle cx="100" cy="100" r="70" class="lab-ring-disc"/>
-        <g class="lab-ring-spin">
-          <text><textPath href="#lab-ring-path" textLength="526" lengthAdjust="spacing">Voted #1 in Digital Forensics <tspan class="lab-ring-sep">&#9679;</tspan> The Legal Intelligencer <tspan class="lab-ring-sep">&#9679;</tspan> Best of 2025 <tspan class="lab-ring-sep">&#9679;</tspan></textPath></text>
-        </g>
-      </svg>
-      <picture><source type="image/webp" srcset="{{ '/uploads/2025/09/Cornerstone_GENERIC_2025_Winner.webp' | relative_url }}"><img src="{{ '/uploads/2025/09/Cornerstone_GENERIC_2025_Winner.png' | relative_url }}" width="194" height="190" alt="" class="lab-badge" decoding="async"></picture>
-      <span class="sr-only">Voted #1 in Digital Forensics, The Legal Intelligencer Best of 2025. See our awards.</span>
-    </a>
   </div>
-  <div class="lab-credit">
-    <p><span class="lab-rec" aria-hidden="true"></span>In the lab: <a href="{{ '/digital-forensics/jtag-chip-off/' | relative_url }}">chip-off forensics</a></p>
-    <p class="lab-credit-r"><span class="lab-certs">EnCE, ACE, CFCE, CCE, and CCME certified</span><button type="button" class="lab-pause"><span class="lab-pause-ico" aria-hidden="true"></span><span class="lab-pause-txt">Pause motion</span></button></p>
-  </div>
+  <nav class="ct-strip" aria-label="Our services">
+    {%- for svc in site.data.services %}
+    <a href="{{ svc.url | relative_url }}"><span>{{ svc.title }}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    {%- endfor %}
+  </nav>
 </div>
-<script>
-/* Hero C footage: loads only on 768px+ screens, only when hero B shows, never under reduced motion; pause toggle. */
-(function () {
-  var root = document.documentElement, v = document.querySelector('.lab-video'), btn = document.querySelector('.lab-pause');
-  if (!v || !window.matchMedia) return;
-  var jumbo = v.closest('.jumbotron'), wide = matchMedia('(min-width: 768px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var loaded = false, userPaused = false;
-  function sync() {
-    var still = calm.matches || userPaused, want = wide.matches && !still && root.getAttribute('data-hero') === 'c';
-    if (want && !loaded) {
-      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (s) {
-        var el = document.createElement('source'); el.src = v.dataset[s[0]]; el.type = s[1]; v.appendChild(el);
-      });
-      loaded = true; v.load();
-    }
-    if (want) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (loaded) { v.pause(); }
-    jumbo.classList.toggle('lab-paused', userPaused);
-    if (btn) {
-      btn.querySelector('.lab-pause-txt').textContent = userPaused ? 'Play motion' : 'Pause motion';
-    }
-  }
-  if (btn) btn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
-  [wide, calm].forEach(function (m) { m.addEventListener ? m.addEventListener('change', sync) : m.addListener(sync); });
-  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-hero'] });
-  sync();
-})();
-</script>

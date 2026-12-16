@@ -18,7 +18,7 @@ const [result] = await new PurgeCSS().purge({
       'open', 'is-open', 'hidden', 'alert', 'alert-success', 'alert-danger', 'fa-chevron-up', 'fa-chevron-down',
       'sr-only', 'sr-only-focusable', 'v-now', 'v-new'],
     deep: [/^carousel/],
-    // html[data-hero="a"-"d"]: set by the home hero A/B test script in the <head> (docs/HERO-TEST.md)
+    // html[data-hero="a"-"f"]: set by the home hero A/B test script in the <head> (docs/HERO-TEST.md)
     greedy: [/carousel-inner/, /data-hero/],
   },
   variables: true,

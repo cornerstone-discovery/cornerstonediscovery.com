@@ -6,18 +6,17 @@ Home page. The bands (services, EDRM, Junto, testimonials, copy) mirror the live
 the original stylesheet renders them identically. As on live, the page's <h1> is the first heading of the copy.
 Ours: the "Awards & Recognition" section, the "Our Offices" band, and the hero A/B test.
 
-HERO A/B TEST (docs/HERO-TEST.md). All four heroes are in the page; a script in the <head> (_includes/head.html)
+HERO A/B TEST (docs/HERO-TEST.md). All six heroes are in the page; a script in the <head> (_includes/head.html)
 picks one per visitor before first paint and sets html[data-hero], and the .hv rules in _sass/_site.scss hide the
-other three (without JavaScript: b). Everything that belongs to some variants only carries .hv plus .hv-<letter>
-for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B, C,
-and D are _includes/home-hero/b.html, c.html (plus its footage layer, c-media.html), and d.html, styled in
-_sass/_hero-test.scss. The awards section shows in b, c, and d (a carries the award in its ribbon).
+other five (without JavaScript: a). Everything that belongs to some variants only carries .hv plus .hv-<letter>
+for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B to F
+are _includes/home-hero/b.html to f.html, each styled in its own _sass/_hero-<letter>.scss. The awards section
+shows in b to f (a carries the award in its ribbon).
 #services is on the cards rather than the section: the default layout gives the first section id="main".
 {%- endcomment -%}
 {%- assign hero = page.hero %}
 {%- assign aw = page.awards %}
 <div class="jumbotron"{% if page.header_image %} style="background-image: url({{ page.header_image | relative_url }})"{% endif %}>
-  {%- include home-hero/c-media.html %}
   <div class="titlebg">
     {% include nav.html %}
     <div class="container">
@@ -29,6 +28,8 @@ _sass/_hero-test.scss. The awards section shows in b, c, and d (a carries the aw
       {% include home-hero/b.html %}
       {% include home-hero/c.html %}
       {% include home-hero/d.html %}
+      {% include home-hero/e.html %}
+      {% include home-hero/f.html %}
     </div>
   </div>
 </div>
@@ -60,7 +61,7 @@ _sass/_hero-test.scss. The awards section shows in b, c, and d (a carries the aw
 {% include components/edrm.html %}
 {% include components/junto.html %}
 {% include components/testimonials.html %}
-{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d" %}
+{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d hv-e hv-f" %}
 {% include components/offices.html %}
 
 <section class="content home-copy">

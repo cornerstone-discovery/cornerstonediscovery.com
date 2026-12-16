@@ -1,28 +1,29 @@
 # Home hero A/B test
 
-The home page carries four heroes and shows each visitor one of them.
+The home page carries six heroes and shows each visitor one of them.
 
 | Variant | What it is | Preview |
 | --- | --- | --- |
 | **a** | The original: the theme's glowing-squares photo, the old headline centred, one button, the green award ribbon and badge across the bottom of the hero, the brag line under it. No Awards & Recognition section (the ribbon carries the award). | `/?hero=a` |
-| **b** | "Evidence Report": a deep navy field with a technical grid. "Evidence that holds up in court." on the left with certification chips; on the right an examiner's report card walks the chain of custody (Collect, Process, Review, Present) and the award is a lime seal stamped on its corner. A short scan, tick, and stamp sequence plays once. | `/?hero=b` |
-| **c** | "In the Lab": a tall hero over a navy-duotone loop of our own chip-off footage. "From the chip to the courtroom." set large at the bottom left; the award is a slowly turning medallion; a strip closes the hero with a link to chip-off forensics and a Pause motion button. Phones and reduced motion get a still, no video. | `/?hero=c` |
-| **d** | "Daylight": the only light hero. Navy nav bar, then "Every case needs a cornerstone." in navy on a white-to-mist field, with the logo's cornerstone and lime and turquoise pixel squares drawn at scale on the right and the award as a placard pinned to the stone. | `/?hero=d` |
+| **b** | "Index": the light one. A solid navy header over a white field set like an annual report: "From the first device to the final exhibit." in two weights on the left, the four services as a numbered, ruled index on the right, and four facts (#1 Best of 2025, founded 2005, court-tested examiners, two offices) along the foot. No photograph. The service cards under the hero are hidden in B because the index replaces them. | `/?hero=b` |
+| **c** | "Courtroom": the dark one. The courtroom photograph (`assets/i/trialsupportbg`) full bleed with the gavel left clear and navy shade only behind the type on the right; "Built for the day it goes to trial." under the award line, and the four services as a ruled strip along the foot. On tablets and phones the photograph is its own band above the type. The service cards are hidden in C because the strip replaces them. | `/?hero=c` |
+| **d** | Being designed (Fable thread). | `/?hero=d` |
+| **e** | Being designed (Fable thread). | `/?hero=e` |
+| **f** | Being designed (Fable thread). | `/?hero=f` |
 
 ## How it works
 
 * A's text is `hero.a` in the front matter of `index.html` and its markup is in `_layouts/home.html` (styles under
-  "home hero A/B test" in `_sass/_site.scss`). B, C, and D are `_includes/home-hero/b.html`, `c.html` (plus
-  `c-media.html`, its footage layer), and `d.html`, styled in `_sass/_hero-test.scss`, where every rule is scoped to
-  its variant with `html[data-hero="…"]`.
-* C's footage is `assets/v/lab-loop.mp4` (950 KB) and `.webm` (660 KB), a 9-second grayscale cut of the chip-off
-  video, with stills `assets/v/lab-poster.webp` and `lab-poster-phone.webp`. The video loads only on screens 768px
-  and wider, only while C is showing, and never under reduced motion.
+  "home hero A/B test" in `_sass/_site.scss`). B to F are `_includes/home-hero/b.html` to `f.html`, each styled in its
+  own `_sass/_hero-<letter>.scss`, where every rule is scoped to its variant with `html[data-hero="…"]`. Assets that
+  belong to one variant live in `assets/hero/<letter>/`.
+* The December 14 B, C, and D (Evidence Report, In the Lab, Daylight) were retired on December 16; they are in git
+  history at commit 0d558ff.
 * On the live site, a script in the `<head>` (`_includes/head.html`, home page only) picks a variant at random on a visitor's
   first visit, remembers it in `localStorage` (`csd-hero`), and sets `html[data-hero]` before the page paints, so
-  there is no flash of another variant. Without JavaScript, visitors get **b**.
-* `?hero=a` (b, c, d) shows a variant on the live site without remembering or reporting it.
-* **Preview and local builds are not random.** They show a **Hero: A B C D** switcher in the bottom-right corner
+  there is no flash of another variant. Without JavaScript, visitors get **a**.
+* `?hero=a` (to f) shows a variant on the live site without remembering or reporting it.
+* **Preview and local builds are not random.** They show a **Hero: A B C D E F** switcher in the bottom-right corner
   (`_includes/hero-switcher.html`), open on A, remember the last pick, and keep it in the URL (`?hero=c`) so a
   link to one variant can be shared. The switcher is never built for the real domain.
 * The page's `<h1>` is the first heading of the copy further down, the same for every variant; the hero
@@ -32,7 +33,7 @@ The home page carries four heroes and shows each visitor one of them.
 
 Analytics load only on the real domain, so nothing is recorded on the github.io preview or locally.
 
-* **User property `hero_variant`** (`a`-`d`), set on every page once a visitor has a variant. This is what
+* **User property `hero_variant`** (`a`-`f`), set on every page once a visitor has a variant. This is what
   splits leads, calls, and everything else by variant.
 * **Event `hero_view`** (parameter `hero_variant`) each time the home page is shown.
 * **Event `hero_click`** (parameters `hero_variant`, `link_text`, `link_url`) for a click on a hero button,
@@ -50,6 +51,6 @@ Give it enough traffic before calling it: a few hundred users per variant at the
 
 ## Ending the test
 
-Keep the winner (its include, or A's block and front matter), delete the other three and their styles in
-`_sass/_hero-test.scss` (and C's files in `assets/v/` if C loses), the `.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
+Keep the winner (its include, or A's block and front matter), delete the other five, their `_sass/_hero-<letter>.scss`
+partials and `assets/hero/<letter>/` folders, the `.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
 `assets/js/site.js`, and this file.
