@@ -2,114 +2,128 @@
 // Home hero C, "Courtroom" (_includes/home-hero/c.html, docs/HERO-TEST.md). Every rule is scoped under
 // html[data-hero="c"]: the <head> script sets it before first paint, and tools/purge-css.mjs keeps every
 // selector that mentions data-hero.
-// The courtroom photograph (assets/i/trialsupportbg, 2000px) fills the hero. The gavel on the left is left
-// untouched; a navy shade rises from the right behind the type and from the foot behind the services strip.
-// From 768px down the photograph is its own band above the type instead of a background.
+// Colours are the brand guide's only (CD_BrandGuide.pdf p. 6): navy, slate, turquoise, lime, cool, the eef5f5
+// tint, #333 text and white. Nothing darker than navy. Web type per p. 11: headline Roboto Condensed bold caps,
+// primary subhead bold caps in turquoise, secondary subhead Roboto Condensed Light sentence case.
+// Desktop: the courtroom photograph (assets/i/trialsupportbg) full bleed, navy shade only behind the type, and a
+// white services panel along the foot. Tablet and phone: photo band, navy headline band, then white.
 // ==========================================================================
 $ctc-navy: #213645;
-$ctc-deep: #12212c;
-$ctc-lime: #8bc53f;
+$ctc-slate: #335166;
 $ctc-turq: #50c5dc;
+$ctc-lime: #8bc53f;
+$ctc-cool: #a9ccce;
+$ctc-tint: #eef5f5;
+$ctc-text: #333;
 
 html[data-hero="c"] {
   .jumbotron {
-    position: relative; background-color: $ctc-deep; background-attachment: scroll;
+    position: relative; background-color: $ctc-navy; background-attachment: scroll;
     background-image:
-      linear-gradient(270deg, rgba(18, 33, 44, .96) 0%, rgba(18, 33, 44, .9) 34%, rgba(18, 33, 44, .55) 52%, rgba(18, 33, 44, 0) 68%),
-      linear-gradient(0deg, rgba(18, 33, 44, .92) 0, rgba(18, 33, 44, .55) 90px, rgba(18, 33, 44, 0) 220px),
-      linear-gradient(180deg, rgba(18, 33, 44, .7) 0, rgba(18, 33, 44, 0) 190px),
+      linear-gradient(270deg, rgba(33, 54, 69, .94) 0%, rgba(33, 54, 69, .86) 36%, rgba(33, 54, 69, .4) 56%, rgba(33, 54, 69, 0) 72%),
+      linear-gradient(180deg, rgba(33, 54, 69, .6) 0, rgba(33, 54, 69, 0) 190px),
       url(../i/trialsupportbg.webp);
-    background-size: auto, auto, auto, cover;
-    background-position: center, center, center, 30% 60%;
+    background-size: auto, auto, cover;
+    background-position: center, center, 30% 60%;
     background-repeat: no-repeat;
   }
   .jumbotron .titlebg { background: none; }
   .main-nav-top { background: none; }
 
-  .ct { display: flex; flex-direction: column; min-height: 620px; color: #fff; }
+  .ct { display: flex; flex-direction: column; min-height: 640px; color: #fff; }
   .ct-photo { display: none; }
-  .ct-body { width: 50%; margin: auto 0 0 auto; padding: 60px 0 64px 30px; }
+  .ct-body { width: 50%; margin: auto 0 0 auto; padding: 56px 0 60px 30px; }
 
+  // primary subhead: bold caps, turquoise
   .ct-credit {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0 0 26px;
-    font: 700 13px/1.3 'Roboto Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff;
+    margin: 0 0 18px;
+    font: 700 15px/1.3 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: $ctc-turq;
   }
-  .ct-credit-rule { width: 36px; height: 2px; background: $ctc-lime; }
-  .ct-credit-src { flex-basis: 100%; padding-left: 50px; font-weight: 400; letter-spacing: .08em; color: rgba(255, 255, 255, .72); }
+  .ct-credit-src { display: block; margin-top: 2px; font-weight: 300; letter-spacing: .04em; text-transform: none; font-size: 15px; color: #fff; }
 
+  // headline: Roboto Condensed bold, all caps, tight leading
   .ct-title {
     margin: 0; color: #fff; text-shadow: none;
     font: 700 68px/.98 'Roboto Condensed', sans-serif; text-transform: uppercase; letter-spacing: -.005em;
     text-wrap: balance;
   }
-  .ct-intro { margin: 26px 0 0; max-width: 31em; font-size: 18px; line-height: 1.6; font-weight: 400; color: rgba(255, 255, 255, .86); }
-  .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 34px; }
+  // secondary subhead: Roboto Condensed Light, sentence case
+  .ct-intro { margin: 24px 0 0; max-width: 30em; font: 300 21px/1.45 'Roboto Condensed', sans-serif; color: #fff; }
+  .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 32px; }
   .ct-btn { margin: 0; padding: 15px 30px; border-radius: 0; font: 700 17px/1 'Roboto Condensed', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .ct-more {
     display: inline-flex; align-items: center; gap: 10px; color: #fff;
-    font: 700 15px/1 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
-    padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, .45);
+    font: 700 15px/1 'Roboto Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 0; border-bottom: 2px solid $ctc-lime;
     svg { transition: transform .25s ease; }
-    &:hover, &:focus { color: #fff; text-decoration: none; border-bottom-color: $ctc-lime; svg { transform: translateX(4px); } }
+    &:hover, &:focus { color: $ctc-turq; text-decoration: none; svg { transform: translateX(4px); } }
   }
 
-  // services along the foot, on the container grid
+  // the services: a white panel along the foot of the photograph, navy caps, lime markers
   .ct-strip {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid rgba(255, 255, 255, .3);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff;
     a {
-      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 22px 24px 26px; color: #fff;
-      font: 700 15px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase;
-      &:first-child { padding-left: 0; }
-      & + a { border-left: 1px solid rgba(255, 255, 255, .18); }
-      &::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: $ctc-lime; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-      svg { flex: none; opacity: .7; transition: transform .25s ease, opacity .25s ease; }
-      &:hover, &:focus { color: #fff; text-decoration: none; }
-      &:hover::before, &:focus-visible::before { transform: scaleX(1); }
-      &:hover svg, &:focus-visible svg { opacity: 1; transform: translateX(4px); }
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 24px 22px 26px; color: $ctc-navy;
+      font: 700 16px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase;
+      transition: background-color .2s ease;
+      & + a { border-left: 1px solid $ctc-tint; }
+      &::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: $ctc-lime; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+      svg { flex: none; margin-left: auto; color: $ctc-slate; transition: transform .25s ease; }
+      &:hover, &:focus { color: $ctc-navy; text-decoration: none; background: $ctc-tint; }
+      &:hover::after, &:focus-visible::after { transform: scaleX(1); }
+      &:hover svg, &:focus-visible svg { transform: translateX(4px); }
     }
   }
+  .ct-strip-mark { flex: none; width: 10px; height: 10px; background: $ctc-lime; }
+  .ct-strip a:nth-child(2) .ct-strip-mark { background: $ctc-turq; }
+  .ct-strip a:nth-child(3) .ct-strip-mark { background: $ctc-cool; }
+  .ct-strip a:nth-child(4) .ct-strip-mark { background: $ctc-slate; }
 
   @media (min-width: 1600px) {
-    .ct { min-height: 680px; }
+    .ct { min-height: 700px; }
   }
   @media (max-width: 1199px) {
     .ct-body { width: 56%; }
     .ct-title { font-size: 58px; }
-    .ct-strip a { padding: 20px 16px 24px; font-size: 14px; letter-spacing: .07em; }
+    .ct-strip a { padding: 22px 16px 24px; font-size: 15px; letter-spacing: .03em; }
   }
-  // tablets and phones: the photograph is a band of its own, then the type on navy
+  // tablets and phones: photo band, then the headline in a navy band, then white
   @media (max-width: 991px) {
-    .jumbotron { background: $ctc-deep; }
-    .main-nav-top { background: $ctc-deep; }
-    .ct { min-height: 0; }
+    .jumbotron { background: #fff; color: $ctc-text; }
+    .main-nav-top { background: $ctc-navy; }
+    .ct { min-height: 0; color: $ctc-text; }
     .ct-photo {
       display: block; height: 340px; width: 100vw; margin: 0 0 0 calc(50% - 50vw); // full bleed; .jumbotron clips any scrollbar overshoot
-      background: linear-gradient(0deg, $ctc-deep 0, rgba(18, 33, 44, 0) 90px), url(../i/trialsupportbg.webp) 40% 68% / cover no-repeat;
+      background: linear-gradient(0deg, $ctc-navy 0, rgba(33, 54, 69, 0) 90px), url(../i/trialsupportbg.webp) 40% 68% / cover no-repeat;
     }
-    .ct-body { width: auto; margin: 0; padding: 12px 0 52px; }
+    .ct-body { width: auto; margin: 0; padding: 0; }
+    // the navy band runs edge to edge behind the container
+    .ct-head { position: relative; padding: 6px 0 36px; color: #fff; }
+    .ct-head::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: $ctc-navy; }
+    .ct-head { isolation: isolate; }
     .ct-title { font-size: 60px; }
-    .ct-intro { max-width: 36em; }
+    .ct-rest { padding: 32px 0 36px; }
+    .ct-intro { max-width: 34em; margin-top: 0; color: $ctc-text; }
+    .ct-more { color: $ctc-navy; &:hover, &:focus { color: $ctc-slate; } }
     .ct-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      a:nth-child(3) { padding-left: 0; border-left: 0; }
-      a:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .18); }
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 40px; background: none;
+      a { background: $ctc-tint; border-left: 0 !important; padding: 20px 18px; }
     }
   }
   @media (max-width: 767px) {
     .ct-photo { height: 230px; background-position: 38% 70%; }
-    .ct-body { padding: 8px 0 40px; }
-    .ct-credit { gap: 4px 10px; margin-bottom: 18px; font-size: 12px; letter-spacing: .12em; }
-    .ct-credit-src { padding-left: 46px; font-size: 12px; }
+    .ct-head { padding: 4px 0 28px; }
+    .ct-credit { margin-bottom: 14px; font-size: 13px; }
+    .ct-credit-src { font-size: 13px; }
     .ct-title { font-size: 42px; line-height: 1; }
-    .ct-intro { margin-top: 18px; font-size: 16px; }
-    .ct-actions { margin-top: 28px; gap: 18px; }
+    .ct-rest { padding: 26px 0 30px; }
+    .ct-intro { font-size: 19px; }
+    .ct-actions { margin-top: 24px; gap: 18px; }
     .ct-btn { width: 100%; text-align: center; }
     .ct-strip {
-      grid-template-columns: minmax(0, 1fr);
-      a { padding: 17px 0; border-left: 0 !important; }
-      a + a { border-top: 1px solid rgba(255, 255, 255, .18); }
+      grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 30px;
+      a { padding: 17px 16px; }
     }
   }
   @media (max-width: 374px) {
@@ -117,5 +131,5 @@ html[data-hero="c"] {
   }
 }
 
-// C's strip already links the four services, so the service cards under the hero would repeat it.
+// C's panel already links the four services, so the service cards under the hero would repeat it.
 html[data-hero="c"] .services-section { display: none; }
