@@ -15,7 +15,8 @@ What it does, for every JPEG/PNG/WebP under uploads/ and assets/i/ (skipping ico
    saves >= 10%). Off by default: re-encoding an already-compressed JPEG adds visible artifacts (it halved
    every team photo in e560986), so uploaded originals are left exactly as uploaded.
 2. Writes WebP variants next to the original (`name.w480.webp`, `name.w960.webp`, and `name.webp` for
-   JPEG/PNG), also SSIM-checked.
+   JPEG/PNG), at quality >= 85 and SSIM >= SSIM_MIN. Existing variants are never overwritten: after replacing
+   an original, delete its variants so they are regenerated from the new file.
 3. Writes _data/images.json: {"/uploads/x.jpg": {"w":1568,"h":1047,"webp":[[480,"/uploads/x.w480.webp"],…]}}.
    _plugins/responsive_images.rb reads it to add width/height, lazy loading and a WebP <picture>/srcset
    to every <img> at build time. Pages never reference the variants directly.
@@ -32,7 +33,7 @@ DIRS = [ROOT / "uploads", ROOT / "assets" / "i"]
 MANIFEST = ROOT / "_data" / "images.json"
 MAX_W = 1920
 VARIANT_WIDTHS = (480, 960)
-SSIM_MIN = 0.985
+SSIM_MIN = 0.995
 MIN_BYTES = 20 * 1024
 SKIP_NAMES = ("logo", "icon", "favicon", "cornerstonediscovery")
 # Hero/section backgrounds are drawn at their natural size (background-size: auto, like live): never resize.
@@ -64,7 +65,9 @@ def best(im, fmt, ref):
     if fmt == "PNG":
         data = encode(im, "PNG", 0)
         return data, 100
-    lo, hi, found = 60, 92, None  # floor of 60 keeps colour edges clean (SSIM is computed on luma)
+    # Generated WebPs never go below q85 (lower floors blurred every background); JPEG re-encodes (only with
+    # --recompress) keep the old floor of 60. SSIM is computed on luma, so the floor also guards colour edges.
+    lo, hi, found = (85 if fmt == "WEBP" else 60), 92, None
     while lo <= hi:
         q = (lo + hi) // 2
         data = encode(im, fmt, q)
@@ -114,7 +117,7 @@ def process(p, dry, recompress=False):
         out = p.with_suffix(".webp")
         if not out.exists() and not dry:
             vd, _ = best(im, "WEBP", ref)
-            if len(vd) < len(data):
+            if len(vd) < len(raw):  # vs the untouched original, so every sibling the CSS references exists
                 out.write_bytes(vd)
         if out.exists():
             entry["webp"].append([w, url_of(out)])

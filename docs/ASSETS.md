@@ -48,8 +48,13 @@ white border in browser tabs. Restored:
 
 ## Images (`tools/images.py`)
 
-Re-encodes JPEG/PNG/WebP in place (same URL) at the smallest quality whose SSIM ≥ 0.985 vs. the original (only
-when it saves ≥ 10%), caps photos at 1920 px (backgrounds keep their size: they're drawn at natural size like
-live), writes WebP variants (`.w480.webp`, `.w960.webp`, `.webp`) and `_data/images.json`.
-`_plugins/responsive_images.rb` uses the manifest to add width/height, lazy loading and a WebP `<picture>` with
-`srcset` to every `<img>`. First run: originals 7.5 MB smaller.
+Never touches originals: uploaded JPEG/PNG/WebP files are served exactly as uploaded. It writes WebP variants
+(`.w480.webp`, `.w960.webp`, and `.webp` for JPEG/PNG) at quality ≥ 85 and SSIM ≥ 0.995, plus
+`_data/images.json`. `_plugins/responsive_images.rb` uses the manifest to add width/height, lazy loading, and a
+WebP `<picture>` with `srcset` to every `<img>`. Existing variants are never overwritten, so after replacing an
+original, delete its variants and rerun. `--recompress` still re-encodes originals in place (lossy; don't use it).
+
+History: the first run (e560986) re-encoded 150 originals in place at quality 60–92 and capped widths at
+1920 px, which made photos and backgrounds blurry. 2205c00 restored the 12 team JPGs; in December 2026 the other
+originals were restored byte-for-byte from the old repo and the Graphic Design drive (same pixel sizes), and
+every WebP variant was regenerated from them.
