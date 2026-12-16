@@ -1,37 +1,16 @@
 {%- comment -%}
-Home hero E, "The Data Within the Data" (docs/HERO-TEST.md; styles .dw- in _sass/_hero-e.scss). The Brand Guide
-says the logo's folded corner breaking into squares stands for finding "the data within the data". Here the
-circuit-board photograph (the Digital Forensics page's header image) does the same thing: its left edge breaks
-into squares toward the headline, a few of them in the brand's lime, turquoise and cool. White ground, navy
-caps headline, turquoise caps subhead, as the guide sets web type.
-The squares are a CSS grid laid over the photograph: "w" cells are white knock-outs, "l", "t", "c" are lime,
-turquoise and cool, "." leaves the photograph showing; a capital letter is a half-size square of that colour on white. One string per row, left to right; the first set is for
-desktop (the photograph's left edge), the second for tablet and phone (its top edge).
+Home hero E, "The Data Within the Data" (docs/HERO-TEST.md; styles in _sass/_hero-e.scss). The home page in the
+interior pages' own format (_includes/page-header.html): the photo band with the dot screen holding the nav, then
+the headline on white over the hairline rule with the lime accent, light with the key words in bold lime. The
+photograph is the Digital Forensics header (uploads/2021/02/digitalforensicsbg). Under the headline, the site's
+bold h2 line, one sentence, and the lime button.
+The headline is a div.h1 because the page's real <h1> is in the copy further down.
 {%- endcomment %}
-{%- assign rows_wide = "wwwC..,wwwl..,wT....,wwt...,c.....,w.w...,wLw...,wwwl.." | split: "," %}
-{%- assign rows_tall = "wwlwCw.wwtww,w.w...T.w.cw" | split: "," %}
 <div class="hv hv-e">
-  <div class="dw">
-    <div class="dw-copy">
-      <div class="h1 dw-h">We find the data <br>within the data.</div>
-      <p class="dw-sub">Digital forensics, e-Discovery, litigation support, and trial support</p>
-      <p class="dw-lead">Deleted messages, location history, the metadata behind a document. We recover it, document how we did it, and explain it to a judge or jury.</p>
-      <div class="dw-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary dw-btn">Contact Us Today</a>
-        <span class="dw-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
-      </div>
-    </div>
-    <div class="dw-art" role="img" aria-label="A circuit board in close-up, its edge breaking into squares">
-      <div class="dw-grid dw-grid-wide" aria-hidden="true">
-        {%- for row in rows_wide %}{% assign r = forloop.index %}{% assign cells = row | split: "" %}
-        {%- for c in cells %}{% unless c == "." %}<i class="dw-{{ c | downcase }}{% if c != "w" %}{% assign lc = c | downcase %}{% if c != lc %} dw-s{% endif %}{% endif %}" style="grid-area:{{ r }}/{{ forloop.index }}"></i>{% endunless %}{% endfor %}
-        {%- endfor %}
-      </div>
-      <div class="dw-grid dw-grid-tall" aria-hidden="true">
-        {%- for row in rows_tall %}{% assign r = forloop.index %}{% assign cells = row | split: "" %}
-        {%- for c in cells %}{% unless c == "." %}<i class="dw-{{ c | downcase }}{% if c != "w" %}{% assign lc = c | downcase %}{% if c != lc %} dw-s{% endif %}{% endif %}" style="grid-area:{{ r }}/{{ forloop.index }}"></i>{% endunless %}{% endfor %}
-        {%- endfor %}
-      </div>
-    </div>
+  <div class="h1 dw-h">We find the data <span class="emphasis">within the data</span></div>
+  <div class="dw-body">
+    <div class="h2">Deleted messages, location history, the metadata behind a document.</div>
+    <p>We recover it, document how we did it, and explain it to a judge or jury.</p>
+    <div class="home-hero-cta"><a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a></div>
   </div>
 </div>

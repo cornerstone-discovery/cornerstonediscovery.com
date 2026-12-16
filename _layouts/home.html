@@ -50,6 +50,10 @@ shows in b to f (a carries the award in its ribbon).
     <div id="humble-brag" class="row humble-brag component hv hv-a">
       <div class="col-sm-12 text-center"><div class="h4">{{ hero.a.brag }}</div></div>
     </div>
+    {%- comment %} f: the same pale panel, with F's own line {% endcomment %}
+    <div class="row humble-brag component hv hv-f">
+      <div class="col-sm-12 text-center"><div class="h4">Phones, computers, and cloud accounts keep a record of what happened and when. We preserve it, examine it, and testify to what it shows.</div></div>
+    </div>
     <div class="home-services" id="services">
       {%- for svc in site.data.services %}
       {% include components/service-card.html service=svc %}

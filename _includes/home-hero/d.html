@@ -1,24 +1,11 @@
 {%- comment -%}
-Home hero D, "On the Bench" (docs/HERO-TEST.md; styles .bn- in _sass/_hero-d.scss). A hard split: the headline on
-a white panel, and beside it the hard-drive exam photograph in its own colours, no tint and no overlay,
-running to the right edge of the window. Colours and type follow the Brand Guide: white ground, navy caps
-headline, navy only as the header band. The photo is a CSS background, so it loads only while D is showing.
-Below 992px the photograph becomes a band under the copy.
+Home hero D, "On the Bench" (docs/HERO-TEST.md; styles in _sass/_hero-d.scss). Built from hero A's own parts and
+nothing else: the theme's photo header with its dot screen behind the nav, the white .homeheadline, and the lime
+button. What changes is the photograph (the hard-drive exam, uploads/2021/04/shutterstock_1508063492), the
+words, and the alignment: the headline sits on the left so the drive shows on the right.
+The headline is a div.h1 because the page's real <h1> is in the copy further down.
 {%- endcomment %}
 <div class="hv hv-d">
-  <div class="bn">
-    <div class="bn-copy">
-      <div class="h1 bn-h">We find<br> the evidence. <span>You try<br> the case.</span></div>
-      <p class="bn-lead">Digital forensics, e-Discovery, litigation support, and trial support for criminal and civil matters. One team in Philadelphia, working with attorneys nationwide since 2005.</p>
-      <div class="bn-cta">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary bn-btn">Contact Us Today</a>
-        <span class="bn-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
-      </div>
-      <a class="bn-award" href="#awards">
-        <img src="{{ page.awards.badge | relative_url }}" width="194" height="190" alt="{{ page.awards.badge_alt }}" data-no-webp loading="lazy" decoding="async">
-        <span><b>Voted #1 in Digital Forensics</b> The Legal Intelligencer, Best of 2025</span>
-      </a>
-    </div>
-    <div class="bn-photo" role="img" aria-label="A gloved examiner holds a hard drive by its edges while writing up notes"></div>
-  </div>
+  <div class="homeheadline"><div class="h1">We find the evidence. <br>You try the case.</div></div>
+  <div class="home-hero-cta"><a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a></div>
 </div>

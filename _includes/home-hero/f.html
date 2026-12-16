@@ -1,23 +1,12 @@
 {%- comment -%}
-Home hero F, "The Trace" (docs/HERO-TEST.md; styles .tr- in _sass/_hero-f.scss). The headline runs across the
-top of a white field at full size. Under it a narrow column of copy sits beside a wide photograph of a lifted
-fingerprint (uploads/2021/02/immo-wegmann-5PqBCWUtYbo-unsplash-1568x1039-1.jpg, already on the blog) that runs
-off the right edge of the window. The photograph is black and white, so the only colours on the page are the
-Brand Guide's. The headline is a div.h1 because the page's real <h1> is in the copy further down.
+Home hero F, "The Trace" (docs/HERO-TEST.md; styles in _sass/_hero-f.scss). Hero A's own layout with a different
+photograph and words: the theme's photo header with its dot screen behind the nav, the centred white
+.homeheadline, and the lime button. The photograph is the lifted fingerprint
+(uploads/2021/02/immo-wegmann-5PqBCWUtYbo-unsplash-1568x1039-1.jpg, already on the blog). The line under the hero
+is the same pale panel hero A uses for its brag line; it is in _layouts/home.html (.hv-f) because it sits in the
+services section, as A's does. The headline is a div.h1 because the page's real <h1> is in the copy further down.
 {%- endcomment %}
 <div class="hv hv-f">
-  <div class="tr">
-    <div class="h1 tr-h">Every device <br>leaves a trace.</div>
-    <div class="tr-row">
-      <div class="tr-copy">
-        <p class="tr-sub">Digital forensics, <span class="tr-nb">e-Discovery</span>, litigation support, and trial support</p>
-        <p class="tr-lead">Phones, computers, and cloud accounts keep a record of what happened and when. We preserve it, examine it, and testify to what it shows.</p>
-        <div class="tr-cta">
-          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary tr-btn">Contact Us Today</a>
-          <span class="tr-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
-        </div>
-      </div>
-      <div class="tr-photo" role="img" aria-label="A fingerprint lifted from a dark, scratched surface"></div>
-    </div>
-  </div>
+  <div class="homeheadline text-center"><div class="h1">Every device leaves a trace.</div></div>
+  <div class="home-hero-cta"><a href="{{ '/contact/' | relative_url }}" class="btn btn-primary">Contact Us Today!</a></div>
 </div>
