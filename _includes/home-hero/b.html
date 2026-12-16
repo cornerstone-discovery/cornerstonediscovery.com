@@ -1,44 +1,45 @@
 {%- comment -%}
-Home hero B, "Index" (docs/HERO-TEST.md; styles in _sass/_hero-b.scss). The light one: a solid navy header over
-a paper hero set like an annual report. A two-weight headline on the left, the four practices as a numbered
-table of contents on the right, and four plain facts along the bottom. No photograph; the lime button is the
-only colour. The headline is a div.h1 because the page's real <h1> is in the copy further down.
+Home hero B, "Index" (docs/HERO-TEST.md; styles in _sass/_hero-b.scss). Built from the site's own interior page
+parts so it reads like every other page: the home photograph in the same fixed-height band with the dot screen
+behind the nav, the headline on white below it in the interior headline style (light navy caps, lime bold
+emphasis, rule with the lime accent), then the copy with the four services in the "Additional Services" card
+style, and the About page's "At a Glance" panel on the right. The headline is a div.h1 because the page's real
+<h1> is in the copy further down.
 {%- endcomment -%}
 {%- assign ix_desc = "Collection, examination, and expert testimony for phones, computers, and cloud accounts.|Processing, hosting, and review, including our own Junto review platform.|Graphics, scanning, printing, and evidence storage for your case team.|Certified trial technicians who build and run your presentation in court." | split: "|" %}
 <div class="hv hv-b ix">
-  <div class="ix-kicker">
-    <span class="ix-kicker-mark" aria-hidden="true"></span>
-    <span>Litigation support</span>
-    <span>Philadelphia and nationwide</span>
-    <span class="ix-kicker-end">Since 2005</span>
-  </div>
+  <div class="h1 ix-title">From the first device to the <span class="emphasis">final exhibit.</span></div>
   <div class="ix-grid">
-    <div class="ix-lead">
-      <div class="h1 ix-title"><span class="ix-title-a">From the first device</span> <span class="ix-title-b">to the final exhibit.</span></div>
-      <p class="ix-intro">Certified forensic examiners, e-Discovery specialists, and trial technicians working for attorneys on criminal and civil matters. One team, from collection to the courtroom.</p>
+    <div class="ix-main">
+      <p class="ix-sub">Forensic examiners, e-Discovery specialists, and trial technicians for criminal and civil matters.</p>
+      <p class="ix-intro">Attorneys bring us in at the start of a case and keep us through trial. We collect and examine the evidence, manage the documents, build the exhibits, and run the presentation in court, with one team and one point of contact the whole way.</p>
       <div class="ix-actions">
         <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ix-btn">Contact Us Today!</a>
         <a href="tel:{{ site.company.phone_tel }}" class="ix-phone">or call <b>{{ site.company.phone }}</b></a>
       </div>
+      <nav class="ix-index" aria-label="Our services">
+        <div class="ix-index-label">Our Services</div>
+        <ul>
+          {%- for svc in site.data.services %}
+          <li><a href="{{ svc.url | relative_url }}">
+            <img src="{{ svc.icon | relative_url }}" alt="" width="60" height="60" decoding="async">
+            <span class="ix-name">{{ svc.title }}</span>
+            <span class="ix-desc">{{ ix_desc[forloop.index0] }}</span>
+          </a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
     </div>
-    <nav class="ix-index" aria-label="Our services">
-      <div class="ix-index-label">Our services</div>
-      <ol>
-        {%- for svc in site.data.services %}
-        <li><a href="{{ svc.url | relative_url }}">
-          <span class="ix-n">{{ forloop.index | prepend: "0" }}</span>
-          <span class="ix-name">{{ svc.title }}</span>
-          <span class="ix-desc">{{ ix_desc[forloop.index0] }}</span>
-          <svg class="ix-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </a></li>
-        {%- endfor %}
-      </ol>
-    </nav>
+    <aside class="ix-side">
+      <div class="about-glance-title">At a Glance</div>
+      <div class="about-glance-card">
+        <dl>
+          <div><dt>#1 in Digital Forensics</dt><dd>The Legal Intelligencer, Best&nbsp;of&nbsp;2025</dd></div>
+          <div><dt>Since {{ site.company.founded }}</dt><dd>Litigation support from Philadelphia&rsquo;s Navy Yard</dd></div>
+          <div><dt>Court-Qualified</dt><dd>Our examiners testify to their findings in state and federal courts</dd></div>
+          <div><dt>Two Offices</dt><dd>The Navy Yard, Philadelphia, and our forensic lab in Aston, PA</dd></div>
+        </dl>
+      </div>
+    </aside>
   </div>
-  <dl class="ix-facts">
-    <div><dt>#1</dt><dd>in Digital Forensics, The Legal Intelligencer Best&nbsp;of&nbsp;2025</dd></div>
-    <div><dt>2005</dt><dd>founded in Philadelphia, now working with attorneys nationwide</dd></div>
-    <div><dt>Court-tested</dt><dd>our examiners have testified as experts in state and federal courts</dd></div>
-    <div><dt>Two offices</dt><dd>The Navy Yard, Philadelphia, and our forensic lab in Aston, PA</dd></div>
-  </dl>
 </div>

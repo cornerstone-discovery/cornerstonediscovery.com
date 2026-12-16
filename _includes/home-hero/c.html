@@ -1,30 +1,16 @@
 {%- comment -%}
-Home hero C, "Courtroom" (docs/HERO-TEST.md; styles in _sass/_hero-c.scss). The courtroom photograph full
-bleed, left as it is where the gavel sits, with a navy-to-clear shade only behind the type on the right (the
-brand guide's cool, blue-cast photography). The award is a turquoise label over a white all-caps headline; the
-four services sit in a white panel along the foot of the photo, in navy caps with lime markers, like the
-guide's 2019 web ad. Colours are the brand guide's only (docs: project memory brand-guide.md).
-On tablets and phones the photograph is a band of its own, the headline sits in a navy band under it, and the
-rest is on white. The headline is a div.h1 because the page's real <h1> is in the copy further down.
+Home hero C, "Courtroom" (docs/HERO-TEST.md; styles in _sass/_hero-c.scss). Hero A's treatment with the
+courtroom photograph: the photo fills the hero under the theme's dot screen, the type sits on it in white with
+the theme's hard shadow, and the site's own service cards follow underneath. The headline uses the site's
+headline pattern (white caps as in A, the key words in lime bold as on the interior pages). The headline is a div.h1 because the page's real <h1>
+is in the copy further down.
 {%- endcomment -%}
 <div class="hv hv-c ct">
-  <div class="ct-photo" aria-hidden="true"></div>
-  <div class="ct-body">
-    <div class="ct-head">
-      <p class="ct-credit">Voted #1 in Digital Forensics <span class="ct-credit-src">The Legal Intelligencer, Best of 2025</span></p>
-      <div class="h1 ct-title">Built for the day it goes to trial.</div>
-    </div>
-    <div class="ct-rest">
-      <p class="ct-intro">Forensic examinations, e-Discovery, and courtroom presentation for criminal and civil cases. Our examiners testify to their findings, and our trial technicians are at the table when the exhibits go up.</p>
-      <div class="ct-actions">
-        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ct-btn">Contact Us Today!</a>
-        <a href="{{ '/trial-support/' | relative_url }}" class="ct-more">How we support trial<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-      </div>
-    </div>
+  <p class="ct-credit">Voted #1 in Digital Forensics <span class="ct-credit-src">The Legal Intelligencer, Best of 2025</span></p>
+  <div class="h1 ct-title">Built for the day it goes <span class="emphasis">to trial.</span></div>
+  <p class="ct-intro">Forensic examinations, e-Discovery, and courtroom presentation for criminal and civil cases. Our examiners testify to their findings, and our trial technicians are at the table when the exhibits go up.</p>
+  <div class="ct-actions">
+    <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ct-btn">Contact Us Today!</a>
+    <a href="{{ '/trial-support/' | relative_url }}" class="btn btn-secondary ct-btn">Trial Support</a>
   </div>
-  <nav class="ct-strip" aria-label="Our services">
-    {%- for svc in site.data.services %}
-    <a href="{{ svc.url | relative_url }}"><span class="ct-strip-mark" aria-hidden="true"></span><span class="ct-strip-name">{{ svc.title }}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    {%- endfor %}
-  </nav>
 </div>
