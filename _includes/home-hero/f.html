@@ -1,2 +1,29 @@
-{%- comment -%} Home hero F (docs/HERO-TEST.md). Placeholder until the design lands. Styles: _sass/_hero-f.scss. {%- endcomment -%}
-<div class="hv hv-f hero-stub"><div class="h1">Hero F is being designed.</div></div>
+{%- comment -%}
+Home hero F, "In Their Words" (docs/HERO-TEST.md; styles .wd- in _sass/_hero-f.scss). The hero is a client's own
+sentence, set large in Roboto Slab, the face the site already uses for pull quotes, between two turquoise
+hairlines like .pullquote. Beside it, the other thing the legal community has said about us: the Best of 2025
+badge. The speaker comes from _data/testimonials.yml (matched by name below); the sentence shown is the first
+sentence of that testimonial, so if the testimonial is edited or removed, update or replace it here.
+{%- endcomment %}
+{%- assign t = site.data.testimonials | where: "name", "Joe H. Tucker" | first %}
+<div class="hv hv-f">
+  <div class="wd">
+    <div class="wd-main">
+      <figure class="wd-quote">
+        <blockquote>I won&rsquo;t consider going to trial <br>without Cornerstone Discovery <br>on my team.</blockquote>
+        <figcaption><b>{{ t.name }}</b> <span class="wd-role">{{ t.title | downcase }}</span>, {{ t.org }}</figcaption>
+      </figure>
+      <a class="wd-award" href="#awards">
+        <img src="{{ page.awards.badge | relative_url }}" width="194" height="190" alt="{{ page.awards.badge_alt }}" data-no-webp decoding="async">
+        <span><b>Voted #1 in Digital Forensics</b> The Legal Intelligencer, Best of 2025</span>
+      </a>
+    </div>
+    <div class="wd-foot">
+      <p class="wd-lead">Digital forensics, <span class="wd-nb">e-Discovery</span>, litigation support, and trial support for criminal and civil matters, from one team in Philadelphia.</p>
+      <div class="wd-cta">
+        <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary wd-btn">Contact Us Today</a>
+        <span class="wd-tel">or call <a href="tel:{{ site.company.phone_tel }}">{{ site.company.phone }}</a></span>
+      </div>
+    </div>
+  </div>
+</div>

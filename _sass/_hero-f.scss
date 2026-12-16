@@ -1,3 +1,85 @@
-// Home hero F (_includes/home-hero/f.html, docs/HERO-TEST.md). Scope every rule under html[data-hero="f"]:
-// the <head> script sets it before first paint, and tools/purge-css.mjs keeps every selector that mentions data-hero.
-html[data-hero="f"] .hero-stub { padding: 80px 0 120px; color: #fff; text-align: center; }
+// ==========================================================================
+// Home hero F, "In Their Words" (_includes/home-hero/f.html, docs/HERO-TEST.md). Every rule is scoped to
+// html[data-hero="f"]. A client's sentence is the headline: Roboto Slab light (the site's pull-quote face)
+// between two turquoise hairlines, as .pullquote does, on a deep navy field, with the Best of 2025 badge at
+// full size beside it.
+// ==========================================================================
+$ink: #14222c;        // a shade under the brand navy, so the white quote carries
+$lime: #8bc53f;
+$turq: #50c5dc;
+
+html[data-hero="f"] .jumbotron { background: $ink; background-attachment: scroll; }
+html[data-hero="f"] .jumbotron .titlebg { background: none; }
+html[data-hero="f"] .jumbotron .main-nav-top { background: none; }
+
+html[data-hero="f"] .wd { padding: 34px 0 0; }
+html[data-hero="f"] .wd-main {
+  display: flex; align-items: center; gap: 70px; padding: 54px 0 56px;
+  border-top: 1px solid $turq; border-bottom: 1px solid $turq;
+}
+html[data-hero="f"] .wd-quote { flex: 1 1 auto; margin: 0; }
+html[data-hero="f"] .jumbotron .wd-quote blockquote {
+  position: relative; margin: 0; padding: 0; border: 0;
+  font: 300 52px/1.22 'Roboto Slab', serif; letter-spacing: -.01em; color: #fff; text-wrap: balance;
+  // the opening mark hangs in the margin so the first line starts flush with the rules
+  &::before { content: '\201C'; position: absolute; right: 100%; top: -.02em; margin-right: .12em; color: $turq; }
+  &::after { content: '\201D'; color: $turq; margin-left: .04em; }
+}
+html[data-hero="f"] .wd-quote figcaption {
+  margin-top: 30px; font: 300 17px/1.4 'Roboto', sans-serif; color: rgba(255, 255, 255, .8);
+  b { margin-right: 10px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+}
+html[data-hero="f"] .wd-role { text-transform: capitalize; }
+html[data-hero="f"] .wd-award {
+  flex: 0 0 250px; text-align: center; font: 300 15px/1.45 'Roboto', sans-serif; color: rgba(255, 255, 255, .8);
+  img { display: block; width: 172px; height: auto; margin: 0 auto 16px; }
+  b { display: block; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+  &:hover, &:focus { color: #fff; text-decoration: none; }
+  &:hover b, &:focus b { color: $lime; }
+}
+
+html[data-hero="f"] .wd-foot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 30px 0 34px; }
+html[data-hero="f"] .jumbotron .wd-lead { flex: 0 1 34em; margin: 0; font: 300 18px/1.55 'Roboto', sans-serif; color: rgba(255, 255, 255, .86); }
+html[data-hero="f"] .wd-nb { white-space: nowrap; }
+html[data-hero="f"] .wd-cta { flex: none; display: flex; align-items: center; gap: 22px; }
+html[data-hero="f"] .jumbotron .wd-btn { margin: 0; padding: 14px 34px; font-size: 18px; letter-spacing: .03em; }
+html[data-hero="f"] .wd-tel {
+  font: 400 16px/1.2 'Roboto', sans-serif; color: rgba(255, 255, 255, .78);
+  a { margin-left: 3px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .5); }
+  a:hover, a:focus { color: $turq; border-color: $turq; text-decoration: none; }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  html[data-hero="f"] .wd { padding-top: 22px; }
+  html[data-hero="f"] .wd-main { gap: 44px; padding: 44px 0 46px; }
+  html[data-hero="f"] .jumbotron .wd-quote blockquote { font-size: 42px; }
+  html[data-hero="f"] .wd-award { flex-basis: 220px; img { width: 150px; } b { font-size: 16px; } }
+  html[data-hero="f"] .jumbotron .wd-lead { font-size: 17px; }
+}
+// tablet and phone: the quote, then the award as one line with a small badge, then the copy and button
+@media (max-width: 991px) {
+  html[data-hero="f"] .wd { padding-top: 14px; }
+  html[data-hero="f"] .wd-main { display: block; padding: 40px 0 34px; }
+  html[data-hero="f"] .jumbotron .wd-quote blockquote { font-size: 44px; }
+  html[data-hero="f"] .wd-award {
+    display: flex; align-items: center; gap: 16px; margin-top: 34px; text-align: left;
+    img { width: 64px; margin: 0; }
+  }
+  html[data-hero="f"] .wd-foot { display: block; padding: 28px 0 34px; }
+  html[data-hero="f"] .wd-cta { flex-wrap: wrap; margin-top: 22px; }
+}
+@media (max-width: 767px) {
+  html[data-hero="f"] .wd { padding-top: 4px; }
+  html[data-hero="f"] .wd-main { padding: 26px 0 24px; }
+  html[data-hero="f"] .jumbotron .wd-quote blockquote {
+    font-size: 30px; line-height: 1.25;
+    br { display: none; }
+    &::before { position: static; margin-right: .04em; }
+  }
+  html[data-hero="f"] .wd-quote figcaption { margin-top: 18px; font-size: 15px; b { display: block; font-size: 16px; } }
+  html[data-hero="f"] .wd-award { margin-top: 24px; font-size: 14px; img { width: 52px; } b { font-size: 15px; white-space: normal; } }
+  html[data-hero="f"] .wd-foot { padding: 22px 0 26px; }
+  html[data-hero="f"] .jumbotron .wd-lead { font-size: 16px; line-height: 1.5; }
+  html[data-hero="f"] .wd-cta { gap: 14px; margin-top: 18px; }
+  html[data-hero="f"] .jumbotron .wd-btn { flex: 1 1 100%; padding: 15px 20px; }
+}

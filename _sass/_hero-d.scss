@@ -1,3 +1,79 @@
-// Home hero D (_includes/home-hero/d.html, docs/HERO-TEST.md). Scope every rule under html[data-hero="d"]:
-// the <head> script sets it before first paint, and tools/purge-css.mjs keeps every selector that mentions data-hero.
-html[data-hero="d"] .hero-stub { padding: 80px 0 120px; color: #fff; text-align: center; }
+// ==========================================================================
+// Home hero D, "On the Bench" (_includes/home-hero/d.html, docs/HERO-TEST.md). Every rule is scoped to
+// html[data-hero="d"]. A hard split: solid navy panel with the headline, and the hard-drive exam photograph
+// in its own colours (no tint, no overlay) running to the right edge of the window. The photograph is the
+// generated WebP sibling of uploads/2021/04/shutterstock_1508063492.jpg and loads only while D is showing.
+// ==========================================================================
+$navy: #213645;
+$lime: #8bc53f;
+$turq: #50c5dc;
+$split: 47%;          // where the photograph starts, as a share of the container
+
+html[data-hero="d"] .jumbotron { background: $navy; background-attachment: scroll; }
+html[data-hero="d"] .jumbotron .titlebg { background: none; }
+// the header sits on the navy, closed by one hairline that the photograph hangs from
+html[data-hero="d"] .jumbotron .main-nav-top { background: none; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+
+html[data-hero="d"] .bn { position: relative; }
+html[data-hero="d"] .bn-copy { width: $split; padding: 62px 56px 0 0; }
+
+html[data-hero="d"] .jumbotron .bn-h {
+  margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 72px; line-height: 1;
+  letter-spacing: -.005em; text-transform: uppercase; color: #fff; text-shadow: none;
+  // the second sentence drops to the light weight: the same pairing as the site's card titles
+  span { display: block; font-weight: 300; color: #fff; }
+}
+html[data-hero="d"] .jumbotron .bn-lead {
+  max-width: 30em; margin: 26px 0 0; font: 300 19px/1.55 'Roboto', sans-serif; color: rgba(255, 255, 255, .86);
+}
+html[data-hero="d"] .bn-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
+html[data-hero="d"] .jumbotron .bn-btn { margin: 0; padding: 14px 34px; font-size: 18px; letter-spacing: .03em; }
+html[data-hero="d"] .bn-tel {
+  font: 400 16px/1.2 'Roboto', sans-serif; color: rgba(255, 255, 255, .78);
+  a { margin-left: 3px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .5); }
+  a:hover, a:focus { color: $turq; border-color: $turq; text-decoration: none; }
+}
+
+// the award: the real badge, small, with a plain credit beside it
+html[data-hero="d"] .bn-award {
+  display: flex; align-items: center; gap: 16px; margin-top: 44px; padding: 18px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78);
+  font: 400 14px/1.4 'Roboto', sans-serif;
+  img { flex: none; width: 58px; height: auto; }
+  b { display: block; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+  &:hover, &:focus { color: #fff; text-decoration: none; }
+  &:hover b, &:focus b { color: $lime; }
+}
+
+// the photograph: from the split to the right edge of the window, the full height of the hero
+html[data-hero="d"] .bn-photo {
+  position: absolute; top: 0; bottom: 0; left: $split; right: calc((100% - 100vw) / 2);
+  background: #cfd5d6 url(../../uploads/2021/04/shutterstock_1508063492.webp) no-repeat 62% 50% / cover;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  html[data-hero="d"] .bn-copy { padding: 60px 40px 0 0; }
+  html[data-hero="d"] .jumbotron .bn-h { font-size: 58px; }
+  html[data-hero="d"] .jumbotron .bn-lead { font-size: 17px; }
+  html[data-hero="d"] .bn-award { margin-top: 44px; }
+}
+
+// tablet and phone: copy first, then the photograph as a band across the full width
+@media (max-width: 991px) {
+  html[data-hero="d"] .bn-copy { width: auto; padding: 48px 0 0; }
+  html[data-hero="d"] .jumbotron .bn-h { font-size: 64px; }
+  html[data-hero="d"] .bn-award { margin-top: 40px; border-top: 0; padding-top: 0; }
+  html[data-hero="d"] .bn-photo {
+    position: static; height: 340px; margin: 0 calc((100% - 100vw) / 2);
+    background-image: url(../../uploads/2021/04/shutterstock_1508063492.w960.webp); background-position: 60% 45%;
+  }
+}
+@media (max-width: 767px) {
+  html[data-hero="d"] .bn-copy { padding-top: 30px; }
+  html[data-hero="d"] .jumbotron .bn-h { font-size: 44px; }
+  html[data-hero="d"] .jumbotron .bn-lead { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+  html[data-hero="d"] .bn-cta { margin-top: 24px; }
+  html[data-hero="d"] .jumbotron .bn-btn { flex: 1 1 100%; padding: 15px 20px; }
+  html[data-hero="d"] .bn-award { margin-top: 26px; padding-bottom: 20px; img { width: 48px; } }
+  html[data-hero="d"] .bn-photo { height: 230px; }
+}

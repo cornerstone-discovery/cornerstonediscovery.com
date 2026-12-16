@@ -1,2 +1,40 @@
-{%- comment -%} Home hero E (docs/HERO-TEST.md). Placeholder until the design lands. Styles: _sass/_hero-e.scss. {%- endcomment -%}
-<div class="hv hv-e hero-stub"><div class="h1">Hero E is being designed.</div></div>
+{%- comment -%}
+Home hero E, "The Team" (docs/HERO-TEST.md; styles .tm- in _sass/_hero-e.scss). The one hero about people: a pale
+mist field, the headline, and the staff portraits from _data/team.yml as one strip across the full width of the
+window, in roster order, each linking to that person's profile (or their bio on the About page).
+The portraits are the existing 1000x353 black-and-white banners, cropped by CSS to a 3:4 window on the face;
+nothing is re-encoded. Each one is a CSS background (the WebP sibling), so they load only while E is showing.
+"focus" below is where each face sits in its banner, in pixels from the left of the 1000px original; anyone
+not listed is centred. Add a line here when a portrait is added or replaced.
+{%- endcomment %}
+{%- assign focus = "Silva:466,Centofanti:652,Walters:613,Herrmann:596,Sierra:410,Bao:458,McArdle:320,McCollum:567,Angelone:581,Reed:375,Gomez:458,Nadachowski:519" | split: "," %}
+<div class="hv hv-e">
+  <div class="tm">
+    <div class="tm-head">
+      <div class="h1 tm-h">The people behind <br>your evidence.</div>
+      <div class="tm-side">
+        <p class="tm-lead">Forensic examiners admitted as experts in state and federal courts, <span class="tm-nb">e-Discovery</span> specialists, and trial technicians. When your evidence has to be explained to a judge or jury, one of us takes the stand.</p>
+        <div class="tm-cta">
+          <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary tm-btn">Contact Us Today</a>
+          <a href="{{ '/about-us/' | relative_url }}" class="tm-more">Meet the team</a>
+        </div>
+      </div>
+    </div>
+    <ul class="tm-strip">
+      {%- for p in site.data.team %}
+      {%- assign cx = 500 %}
+      {%- for f in focus %}{% assign kv = f | split: ":" %}{% if kv[0] == p.last %}{% assign cx = kv[1] | plus: 0 %}{% endif %}{% endfor %}
+      {%- comment %} background-position that centres the face in a 3:4 window of a 1000x353 banner (265px of it shows) {% endcomment %}
+      {%- assign pos = cx | minus: 132.5 | divided_by: 7.35 | round: 1 %}
+      {%- if pos < 0 %}{% assign pos = 0 %}{% elsif pos > 100 %}{% assign pos = 100 %}{% endif %}
+      {%- assign pid = p.id | default: p.last | slugify %}
+      {%- capture href %}{% if p.profile %}{{ p.profile | relative_url }}{% else %}{{ '/about-us/' | relative_url }}#heading-{{ pid }}{% endif %}{% endcapture %}
+      <li><a href="{{ href }}" title="{{ p.profile_role | default: p.position | escape }}">
+        <span class="tm-face" style="--p:url({{ p.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | relative_url }});--x:{{ pos }}%" role="img" aria-label="{{ p.first }} {{ p.last }}"></span>
+        <span class="tm-name" aria-hidden="true"><b>{{ p.first }}</b> {{ p.last }}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+    <p class="tm-award"><a href="#awards">Voted #1 in Digital Forensics in The Legal Intelligencer&rsquo;s Best of 2025</a></p>
+  </div>
+</div>
