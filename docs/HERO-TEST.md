@@ -1,6 +1,6 @@
 # Home hero A/B test
 
-The home page carries six heroes and shows each visitor one of them.
+The home page carries seven heroes and shows each visitor one of them.
 
 | Variant | What it is | Preview |
 | --- | --- | --- |
@@ -10,11 +10,12 @@ The home page carries six heroes and shows each visitor one of them.
 | **d** | "On the Bench": hero A's own header with a different photograph. The theme's photo header, dot screen, nav and top bar untouched; "We find the evidence. You try the case." in the theme's white `.homeheadline` type on the left, the lime button under it, and the hard-drive exam photograph (`uploads/2021/04/shutterstock_1508063492`) behind, drive on the right. The only addition is a shade on the left in the colour the theme already uses behind the nav, so the headline reads. | `/?hero=d` |
 | **e** | "The Data Within the Data": the home page in the interior pages' format. The photo band with the dot screen holding the nav (the Digital Forensics header photograph, `uploads/2021/02/digitalforensicsbg`), then "We find the data **within the data**" on white in the interior headline style (light, key words bold lime, hairline rule with the lime accent), a bold h2 line, one sentence, and the lime button. The CSS repeats `.interior-header` value for value. | `/?hero=e` |
 | **f** | "The Trace": hero A's own layout with a different photograph. The theme's photo header, dot screen, nav and top bar untouched; "Every device leaves a trace." centred in the theme's white `.homeheadline` type, the lime button, and the lifted-fingerprint photograph (`uploads/2021/02/immo-wegmann-5PqBCWUtYbo-unsplash-1568x1039-1.jpg`, the original file, already on the blog) behind. Under the hero, the pale `.component` panel hero A uses for its brag line carries F's two sentences (it is in `_layouts/home.html`, `.hv-f`). | `/?hero=f` |
+| **g** | "At a Glance": phone first, laid out like a weather app. Hero A's photo header, dot screen, nav and top bar untouched. At the top, where the temperature would be, a giant thin "#1" with "In Digital Forensics" in lime bold caps and "The Legal Intelligencer, Best of 2025" under a hairline; above it a "location" line (Philadelphia; PA, NJ, NY, DE, nationwide). Then one line of what we do, two thumb-sized buttons (lime Call, turquoise Send a Message), and the four services as a row of quick links split by hairlines, like the next few hours (on screens 992px and wider they stand in a column on the right with a short line each, like the ten-day list). Under the hero, the pale `.component` panel holds four detail tiles (Founded, Also Ranked, Offices, Testimony), pulled up over the bottom of the photo the way hero A's ribbon overlaps it (`_layouts/home.html`, `.hv-g`). | `/?hero=g` |
 
 ## How it works
 
 * A's text is `hero.a` in the front matter of `index.html` and its markup is in `_layouts/home.html` (styles under
-  "home hero A/B test" in `_sass/_site.scss`). B to F are `_includes/home-hero/b.html` to `f.html`, each styled in its
+  "home hero A/B test" in `_sass/_site.scss`). B to G are `_includes/home-hero/b.html` to `g.html`, each styled in its
   own `_sass/_hero-<letter>.scss`, where every rule is scoped to its variant with `html[data-hero="…"]`. Assets that
   belong to one variant live in `assets/hero/<letter>/`.
 * The December 14 B, C, and D (Evidence Report, In the Lab, Daylight) were retired on December 16; they are in git
@@ -22,8 +23,8 @@ The home page carries six heroes and shows each visitor one of them.
 * On the live site, a script in the `<head>` (`_includes/head.html`, home page only) picks a variant at random on a visitor's
   first visit, remembers it in `localStorage` (`csd-hero`), and sets `html[data-hero]` before the page paints, so
   there is no flash of another variant. Without JavaScript, visitors get **a**.
-* `?hero=a` (to f) shows a variant on the live site without remembering or reporting it.
-* **Preview and local builds are not random.** They show a **Hero: A B C D E F** switcher in the bottom-right corner
+* `?hero=a` (to g) shows a variant on the live site without remembering or reporting it.
+* **Preview and local builds are not random.** They show a **Hero: A B C D E F G** switcher in the bottom-right corner
   (`_includes/hero-switcher.html`), open on A, remember the last pick, and keep it in the URL (`?hero=c`) so a
   link to one variant can be shared. The switcher is never built for the real domain.
 * The page's `<h1>` is the first heading of the copy further down, the same for every variant; the hero
@@ -33,7 +34,7 @@ The home page carries six heroes and shows each visitor one of them.
 
 Analytics load only on the real domain, so nothing is recorded on the github.io preview or locally.
 
-* **User property `hero_variant`** (`a`-`f`), set on every page once a visitor has a variant. This is what
+* **User property `hero_variant`** (`a`-`g`), set on every page once a visitor has a variant. This is what
   splits leads, calls, and everything else by variant.
 * **Event `hero_view`** (parameter `hero_variant`) each time the home page is shown.
 * **Event `hero_click`** (parameters `hero_variant`, `link_text`, `link_url`) for a click on a hero button,
@@ -51,6 +52,6 @@ Give it enough traffic before calling it: a few hundred users per variant at the
 
 ## Ending the test
 
-Keep the winner (its include, or A's block and front matter), delete the other five, their `_sass/_hero-<letter>.scss`
+Keep the winner (its include, or A's block and front matter), delete the others, their `_sass/_hero-<letter>.scss`
 partials and `assets/hero/<letter>/` folders, the `.hv` rules, the `<head>` scripts, `_includes/hero-switcher.html`, the `hero_variant` lines in `_includes/analytics-head.html` and
 `assets/js/site.js`, and this file.

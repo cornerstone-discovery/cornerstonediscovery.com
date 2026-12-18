@@ -6,12 +6,12 @@ Home page. The bands (services, EDRM, Junto, testimonials, copy) mirror the live
 the original stylesheet renders them identically. As on live, the page's <h1> is the first heading of the copy.
 Ours: the "Awards & Recognition" section, the "Our Offices" band, and the hero A/B test.
 
-HERO A/B TEST (docs/HERO-TEST.md). All six heroes are in the page; a script in the <head> (_includes/head.html)
+HERO A/B TEST (docs/HERO-TEST.md). All seven heroes are in the page; a script in the <head> (_includes/head.html)
 picks one per visitor before first paint and sets html[data-hero], and the .hv rules in _sass/_site.scss hide the
-other five (without JavaScript: a). Everything that belongs to some variants only carries .hv plus .hv-<letter>
-for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B to F
-are _includes/home-hero/b.html to f.html, each styled in its own _sass/_hero-<letter>.scss. The awards section
-shows in b to f (a carries the award in its ribbon).
+others (without JavaScript: a). Everything that belongs to some variants only carries .hv plus .hv-<letter>
+for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B to G
+are _includes/home-hero/b.html to g.html, each styled in its own _sass/_hero-<letter>.scss. The awards section
+shows in b to g (a carries the award in its ribbon).
 #services is on the cards rather than the section: the default layout gives the first section id="main".
 {%- endcomment -%}
 {%- assign hero = page.hero %}
@@ -30,6 +30,7 @@ shows in b to f (a carries the award in its ribbon).
       {% include home-hero/d.html %}
       {% include home-hero/e.html %}
       {% include home-hero/f.html %}
+      {% include home-hero/g.html %}
     </div>
   </div>
 </div>
@@ -54,6 +55,15 @@ shows in b to f (a carries the award in its ribbon).
     <div class="row humble-brag component hv hv-f">
       <div class="col-sm-12 text-center"><div class="h4">Phones, computers, and cloud accounts keep a record of what happened and when. We preserve it, examine it, and testify to what it shows.</div></div>
     </div>
+    {%- comment %} g: the details under the "At a Glance" hero, like the tiles under a weather app's forecast {% endcomment %}
+    <div class="ag-facts component hv hv-g">
+      <dl>
+        <div><dt>Founded</dt><dd class="ag-v">{{ site.company.founded }}</dd><dd>Headquartered at the Philadelphia Navy Yard</dd></div>
+        <div><dt>Also Ranked</dt><dd class="ag-v">Top 3</dd><dd>e-Discovery, trial technology, trial technicians, and demonstratives</dd></div>
+        <div><dt>Offices</dt><dd class="ag-v">2</dd><dd>The Navy Yard, Philadelphia, and our forensic lab in Aston, PA</dd></div>
+        <div><dt>Testimony</dt><dd class="ag-v">In Court</dd><dd>Our examiners testify to what they found and rebut the other side&rsquo;s experts</dd></div>
+      </dl>
+    </div>
     <div class="home-services" id="services">
       {%- for svc in site.data.services %}
       {% include components/service-card.html service=svc %}
@@ -65,7 +75,7 @@ shows in b to f (a carries the award in its ribbon).
 {% include components/edrm.html %}
 {% include components/junto.html %}
 {% include components/testimonials.html %}
-{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d hv-e hv-f" %}
+{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d hv-e hv-f hv-g" %}
 {% include components/offices.html %}
 
 <section class="content home-copy">

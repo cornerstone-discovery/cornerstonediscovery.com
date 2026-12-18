@@ -1,0 +1,156 @@
+// ==========================================================================
+// Home hero G, "At a Glance" (_includes/home-hero/g.html, docs/HERO-TEST.md). Every rule is scoped to
+// html[data-hero="g"]. Phone first, laid out like a weather app: the big number at the top, one line, two
+// thumb-sized actions, the services in a row like the next few hours, the details in a panel below.
+// Nothing about the header is restyled: hero A's photograph (the theme's .jumbotron), the dot screen
+// (.titlebg), the nav and the top bar are untouched. Type is the theme's: Roboto Condensed, white with the
+// theme's hard #000 shadow (.homeheadline .h1), lime for the key words, lime square buttons. The rules
+// between the services are hairlines, no boxes, glass or gradients. The details panel is the theme's
+// .component (pale mist with the corner pattern) with the About page's "At a Glance" type.
+// ==========================================================================
+$ag-lime: #8bc53f;
+$ag-turq: #50c5dc;
+$ag-navy: #213645;
+$ag-slate: #335166;
+$ag-rule: rgba(255, 255, 255, .5);
+$ag-rule-soft: rgba(255, 255, 255, .25);
+
+html[data-hero="g"] {
+  .ag { color: #fff; padding: 40px 0 44px; }
+
+  // the "location" line, as at the top of a weather app
+  .ag-place {
+    font: 700 15px/1.3 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    color: #fff; text-shadow: #000 1px 1px;
+    span { display: block; color: $ag-turq; font-weight: 400; letter-spacing: .06em; }
+  }
+
+  // the "temperature": #1, and what it is for
+  .ag-now { display: flex; align-items: center; gap: 0 22px; margin: 6px 0 0; }
+  .ag-rank {
+    flex: none; font: 300 180px/.86 'Roboto Condensed', sans-serif; letter-spacing: -.04em;
+    color: #fff; text-shadow: #000 3px 3px; padding-right: 6px;
+  }
+  .ag-hash { font-size: .46em; font-weight: 400; vertical-align: .86em; letter-spacing: 0; color: $ag-lime; }
+  .ag-title {
+    margin: 0; color: $ag-lime; text-shadow: #000 2px 2px;
+    font: 700 46px/1 'Roboto Condensed', sans-serif; text-transform: uppercase;
+  }
+  .ag-src {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid $ag-rule;
+    font: 400 17px/1.3 'Roboto Condensed', sans-serif; letter-spacing: .04em; text-transform: uppercase;
+    text-shadow: #000 1px 1px;
+  }
+
+  .ag-line { margin: 24px 0 0; max-width: 600px; font: 400 20px/1.45 'Roboto', sans-serif; text-shadow: #000 1px 1px; }
+
+  // the two things a visitor came to do
+  .ag-actions { display: flex; gap: 12px; margin-top: 26px; }
+  .ag-btn { margin: 0; padding: 12px 30px; font-size: 2rem; white-space: nowrap; }
+  .ag-now-word { display: none; }
+  .ag-msg { background-color: $ag-turq; }
+  .ag-msg:hover, .ag-msg:focus { background-color: $ag-lime; }
+
+  // the services: a row like the next few hours (a column like the ten-day list on wide screens, below)
+  .ag-strip {
+    margin-top: 34px; border-top: 1px solid $ag-rule; border-bottom: 1px solid $ag-rule;
+    ul { display: flex; margin: 0; padding: 0; list-style: none; }
+    li { flex: 1 1 0; }
+    li + li { border-left: 1px solid $ag-rule-soft; }
+    a {
+      display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 16px 6px 14px;
+      color: #fff; text-decoration: none; text-align: center; text-shadow: #000 1px 1px;
+      transition: color .15s ease;
+    }
+    a:hover, a:focus { color: $ag-lime; }
+    img { flex: none; width: 44px !important; height: 44px; }
+  }
+  .ag-name { font: 700 15px/1.15 'Roboto Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  .ag-desc { display: none; }
+
+  // the details under the hero, like the tiles under the forecast; pulled up over the photo the way hero A's
+  // ribbon overlaps it
+  .ag-facts {
+    position: relative; margin: -70px 0 30px; padding: 6px 24px; text-align: left;
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+    dl > div { padding: 18px 18px 18px 0; }
+    dl > div + div { padding-left: 18px; border-left: 1px solid rgba(33, 54, 69, .15); }
+    dt { color: $ag-slate; font: 700 13px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    dt::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 7px 1px 0; background: $ag-lime; }
+    dd { margin: 0; font-size: 14px; line-height: 1.45; color: #333; }
+    dd.ag-v { margin: 6px 0 4px; color: $ag-navy; font: 300 38px/1.05 'Roboto Condensed', sans-serif; text-transform: uppercase; }
+  }
+
+  // wide screens: the headline block on the left, the services as a list on the right
+  @media (min-width: 992px) {
+    .ag {
+      display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 60px; align-items: center;
+      padding: 50px 0 120px;
+    }
+    .ag-place, .ag-now, .ag-line, .ag-actions { grid-column: 1; }
+    .ag-strip {
+      grid-column: 2; grid-row: 1 / span 4; margin: 0; border-bottom: 0;
+      ul { display: block; }
+      li { border-bottom: 1px solid $ag-rule; }
+      li + li { border-left: 0; }
+      a {
+        display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center;
+        padding: 14px 4px; text-align: left;
+      }
+      img { grid-row: 1 / span 2; }
+    }
+    .ag-desc {
+      display: block; grid-column: 2; margin-top: 3px; color: #fff;
+      font: 400 14px/1.35 'Roboto', sans-serif; text-transform: none; letter-spacing: 0;
+    }
+    .ag-name { font-size: 17px; }
+  }
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .ag { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 40px; }
+    .ag-rank { font-size: 150px; }
+    .ag-title { font-size: 38px; }
+  }
+
+  @media (max-width: 991px) {
+    .ag { padding-bottom: 90px; }
+    .ag-rank { font-size: 160px; }
+    .ag-title { font-size: 40px; }
+    .ag-facts dl { grid-template-columns: repeat(2, 1fr); }
+    .ag-facts dl > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .ag-facts dl > div:nth-child(n+3) { border-top: 1px solid rgba(33, 54, 69, .15); }
+  }
+
+  // phones: what you see before you scroll is the whole answer
+  @media (max-width: 767px) {
+    .jumbotron { background-attachment: scroll; background-position: 30% center; }
+    .ag { padding: 14px 0 0; }
+    .ag-place { font-size: 13px; }
+    .ag-now { gap: 0 14px; margin-top: 2px; }
+    .ag-rank { font-size: 118px; text-shadow: #000 2px 2px; }
+    .ag-title { font-size: 27px; line-height: 1.02; }
+    .ag-src { margin-top: 7px; padding-top: 7px; font-size: 13px; }
+    .ag-line { margin-top: 14px; font-size: 16px; line-height: 1.4; }
+    .ag-actions { margin-top: 16px; gap: 8px; }
+    .ag-btn { flex: 1 1 0; padding: 12px 8px; font-size: 17px; text-align: center; }
+    .ag-now-word { display: inline; }
+    .ag-num { display: none; }
+    .ag-strip {
+      margin: 20px -15px 0; border-bottom: 0;
+      a { padding: 12px 2px 14px; gap: 6px; }
+      img { width: 34px !important; height: 34px; }
+    }
+    .ag-name { font-size: 12.5px; }
+    .ag-facts {
+      margin: -30px -15px 24px; padding: 4px 15px;
+      dl > div { padding: 14px 10px 14px 0; }
+      dl > div + div { padding-left: 12px; }
+      dt { font-size: 12px; }
+      dd { font-size: 13px; line-height: 1.4; }
+      dd.ag-v { font-size: 28px; }
+    }
+  }
+  @media (max-width: 359px) {
+    .ag-rank { font-size: 100px; }
+    .ag-title { font-size: 23px; }
+  }
+}

@@ -1,0 +1,37 @@
+{%- comment -%}
+Home hero G, "At a Glance" (docs/HERO-TEST.md; styles in _sass/_hero-g.scss). Built like a phone's weather app:
+the one thing that matters most, big, at the top (where the temperature would be: "#1 in Digital Forensics"),
+then one line of what we do, the two things a visitor came to do (call, or send a message) as thumb-sized
+buttons, and the four services as a row of quick links, the way a weather app runs the next few hours across
+the screen (on wide screens they stand in a column on the right, like the ten-day list). The details ("Founded", "Serving", ...) sit in a panel under the hero, in _layouts/home.html (.hv-g),
+like the details tiles under the forecast. Everything is the theme's: hero A's photo header and dot screen, white
+type with the hard black shadow, the lime square buttons, the service icons, the pale .component panel.
+The headline is a div.h1 because the page's real <h1> is in the copy further down.
+{%- endcomment -%}
+{%- assign ag_desc = "Collection, examination, and expert testimony|Processing, hosting, and review on Junto|Graphics, scanning, printing, and storage|Trial technicians who run it in court" | split: "|" %}
+<div class="hv hv-g ag">
+  <div class="ag-place">Philadelphia <span>PA &middot; NJ &middot; NY &middot; DE &middot; Nationwide</span></div>
+  <div class="ag-now">
+    <div class="ag-rank" aria-hidden="true"><span class="ag-hash">#</span>1</div>
+    <div class="ag-now-text">
+      <div class="h1 ag-title"><span class="sr-only">#1 </span>in Digital Forensics</div>
+      <div class="ag-src">The Legal Intelligencer, Best of 2025</div>
+    </div>
+  </div>
+  <p class="ag-line">Forensic examiners, e-Discovery specialists, and trial technicians for criminal and civil cases.</p>
+  <div class="ag-actions">
+    <a href="tel:{{ site.company.phone_tel }}" class="btn btn-primary ag-btn ag-call">Call <span class="ag-now-word">Now</span><span class="ag-num">{{ site.company.phone }}</span></a>
+    <a href="{{ '/contact/' | relative_url }}" class="btn btn-primary ag-btn ag-msg">Send a Message</a>
+  </div>
+  <nav class="ag-strip" aria-label="Our services">
+    <ul>
+      {%- for svc in site.data.services %}
+      <li><a href="{{ svc.url | relative_url }}">
+        <img src="{{ svc.icon | relative_url }}" alt="" width="60" height="60" decoding="async">
+        <span class="ag-name">{{ svc.title }}</span>
+        <span class="ag-desc">{{ ag_desc[forloop.index0] }}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</div>

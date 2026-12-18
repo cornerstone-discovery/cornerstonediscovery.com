@@ -1,6 +1,6 @@
 {%- comment -%}
 HOME HERO PREVIEW SWITCHER (preview and local builds only, never the live site; docs/HERO-TEST.md). Flips
-html[data-hero] between the six hero variants, remembers the choice, and keeps it in the URL (?hero=) so a
+html[data-hero] between the hero variants, remembers the choice, and keeps it in the URL (?hero=) so a
 link to one variant can be shared. Same bar as the old Now/New switcher (.ab-switch in _sass/_site.scss).
 {%- endcomment -%}
 <div class="ab-switch hero-switch" role="group" aria-label="Home hero preview">
@@ -11,6 +11,7 @@ link to one variant can be shared. Same bar as the old Now/New switcher (.ab-swi
   <button type="button" data-h="d" title="On the Bench: the site's photo header with the hard-drive exam photograph, headline on the left">D</button>
   <button type="button" data-h="e" title="The Data Within the Data: the interior page header, headline on white">E</button>
   <button type="button" data-h="f" title="The Trace: the site's photo header with the fingerprint photograph, centred headline">F</button>
+  <button type="button" data-h="g" title="At a Glance: the key facts up top, phone first, like a weather app">G</button>
 </div>
 <script>(function () {
   var root = document.documentElement, buttons = document.querySelectorAll('.hero-switch [data-h]');
