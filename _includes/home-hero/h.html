@@ -1,0 +1,63 @@
+{%- comment -%}
+Home hero H, "Evidence Tag" (docs/HERO-TEST.md; styles in _sass/_hero-h.scss). No photograph: the header turns
+deep navy, near black, with a faint blueprint grid drawn in CSS. The centerpiece is a white evidence tag, the
+chain-of-custody label that goes on every exhibit, drawn in CSS: a lime grommet and string, a navy header band,
+the form filled out in Roboto Slab (Case: your matter; Item: phones, computers, and cloud accounts; Examined by:
+certified forensic examiners; Status: ready to testify), Criminal and Civil boxes ticked, a perforated tear-off
+stub with our two addresses, and a lime "#1 Digital Forensics" rubber stamp across it. On desktop the tag hangs
+to the right of the headline at a slight tilt and straightens on hover; on phones it sits under the headline as a
+compact strip so the Call and Contact buttons stay above the fold. The stamp is decoration (aria-hidden): the
+award is also in the line above the headline. The headline is a div.h1 because the page's real <h1> is in the
+copy further down.
+{%- endcomment -%}
+<div class="hv hv-h eh">
+  <div class="eh-copy">
+    <p class="eh-eyebrow"><span class="eh-rank">#1 in Digital Forensics</span> <span class="eh-src">The Legal Intelligencer, Best of 2025</span></p>
+    <div class="h1 eh-title">
+      <span class="eh-l">Logged.</span>
+      <span class="eh-l">Examined.</span>
+      <span class="eh-l eh-l-key">Ready to testify.</span>
+    </div>
+    <p class="eh-line">Certified forensic examiners, e-Discovery specialists, and trial technicians for criminal and civil cases since {{ site.company.founded | default: 2005 }}.</p>
+  </div>
+
+  <div class="eh-tagwrap">
+    <svg class="eh-string" viewBox="0 0 120 140" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <path d="M60 136 C 52 96, 96 74, 82 40 S 104 6, 118 0" fill="none" stroke="#8bc53f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M60 136 C 66 100, 30 82, 44 44 S 20 8, 4 0" fill="none" stroke="#8bc53f" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div class="eh-tag" role="group" aria-label="Evidence tag">
+      <span class="eh-hole" aria-hidden="true"></span>
+      <div class="eh-band"><span class="eh-band-main">Evidence</span><span class="eh-band-sub">Chain of Custody</span></div>
+      <dl class="eh-fields">
+        <div class="eh-f eh-f-case"><dt>Case</dt><dd>Your matter</dd></div>
+        <div class="eh-f eh-f-item"><dt>Item</dt><dd>Phones, computers, and cloud accounts</dd></div>
+        <div class="eh-f eh-f-exam"><dt>Examined by</dt><dd>Certified forensic examiners</dd></div>
+        <div class="eh-f eh-f-status"><dt>Status</dt><dd>Ready to testify</dd></div>
+      </dl>
+      <ul class="eh-checks">
+        <li><span class="eh-box" aria-hidden="true"></span>Criminal<span class="sr-only"> (checked)</span></li>
+        <li><span class="eh-box" aria-hidden="true"></span>Civil<span class="sr-only"> (checked)</span></li>
+      </ul>
+      <div class="eh-stub">
+        <span>Cornerstone Discovery</span>
+        <span>Philadelphia Navy Yard &middot; Forensic lab, Aston, PA</span>
+      </div>
+      <div class="eh-stamp" aria-hidden="true"><span class="eh-stamp-big">#1</span><span class="eh-stamp-txt">Digital<br>Forensics</span></div>
+    </div>
+  </div>
+
+  <div class="eh-actions">
+    <a href="tel:{{ site.company.phone_tel }}" class="btn btn-primary eh-btn eh-call">Call <span class="eh-num">{{ site.company.phone }}</span></a>
+    <a href="{{ '/contact/' | relative_url }}" class="btn eh-btn eh-contact">Contact Us</a>
+  </div>
+
+  <nav class="eh-index" aria-label="Our services">
+    <span class="eh-index-label" aria-hidden="true">Also on file</span>
+    <ul>
+      {%- for svc in site.data.services %}
+      <li><a href="{{ svc.url | relative_url }}">{{ svc.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</div>

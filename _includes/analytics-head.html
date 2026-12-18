@@ -19,7 +19,7 @@ github.io preview or local dev. IDs come from site.analytics in _config.yml; bla
   // on every page, so leads and calls anywhere on the site can be split by it. Preview links (?hero=) don't count.
   try {
     var hv = window.CSD_HERO ? (window.CSD_HERO.forced ? '' : window.CSD_HERO.variant) : localStorage.getItem('csd-hero');
-    if (/^[a-g]$/.test(hv || '')) { gtag('set', 'user_properties', { hero_variant: hv }); }
+    if (/^[a-k]$/.test(hv || '')) { gtag('set', 'user_properties', { hero_variant: hv }); }
   } catch (e) {}
   {% if ga %}gtag('config', '{{ ga }}');{% endif %}
   {% if ads %}gtag('config', '{{ ads }}');{% endif %}

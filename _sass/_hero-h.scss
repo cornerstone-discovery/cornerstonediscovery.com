@@ -1,0 +1,268 @@
+// ==========================================================================
+// Home hero H, "Evidence Tag" (_includes/home-hero/h.html, docs/HERO-TEST.md). Every rule is scoped to
+// html[data-hero="h"]. No photograph: the .jumbotron turns deep navy, near black (navy under a black shade),
+// with a faint turquoise blueprint grid drawn in CSS, and the theme's dot screen (.titlebg) is switched off.
+// The nav, top bar, and its own shade are untouched. The centerpiece is a white evidence tag drawn in CSS:
+// chamfered top corners, a grommet with a lime string, a navy "Evidence" band, the form filled out in Roboto
+// Slab over Roboto Condensed caps labels, ticked boxes, a perforated tear-off stub, and a lime rubber stamp.
+// Phone first: headline, the tag as a compact strip, the pitch, and two 48px buttons fit above the fold on a
+// 375px screen. From 768px the tag hangs beside the headline, tilted, and straightens on hover.
+// Motion (the stamp landing, the tilt easing straight) is off under prefers-reduced-motion.
+// ==========================================================================
+$eh-lime: #8bc53f;
+$eh-turq: #50c5dc;
+$eh-navy: #213645;
+$eh-slate: #335166;
+$eh-ink: #111b23; // navy under rgba(0,0,0,.48): the background tone, also used for the punched hole
+
+html[data-hero="h"] {
+  // the header: near-black navy, a blueprint grid (fine and coarse), darker at the edges
+  .jumbotron {
+    background-color: $eh-navy;
+    background-image:
+      radial-gradient(ellipse at 70% 40%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .45) 100%),
+      linear-gradient(rgba(80, 197, 220, .13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(80, 197, 220, .13) 1px, transparent 1px),
+      linear-gradient(rgba(80, 197, 220, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(80, 197, 220, .05) 1px, transparent 1px),
+      linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .48));
+    background-size: 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%;
+    background-position: center, -1px -1px, -1px -1px, -1px -1px, -1px -1px, center;
+    background-repeat: no-repeat, repeat, repeat, repeat, repeat, no-repeat;
+    background-attachment: scroll;
+  }
+  .jumbotron .titlebg { background: none; }
+
+  // ---- layout: phone first, one column ------------------------------------------------------------
+  .eh {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "tag" "actions" "index";
+    padding: 12px 0 26px; color: #fff;
+  }
+  .eh-copy { grid-area: copy; }
+  .eh-tagwrap { grid-area: tag; }
+  .eh-actions { grid-area: actions; }
+  .eh-index { grid-area: index; }
+
+  // ---- headline block -----------------------------------------------------------------------------
+  .eh-eyebrow {
+    margin: 0 0 8px; font: 700 12px/1.35 'Roboto Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .eh-rank { color: $eh-lime; }
+  .eh-src { display: block; color: rgba(255, 255, 255, .72); font-weight: 400; letter-spacing: .06em; }
+  .eh-title {
+    margin: 0; color: #fff; font: 700 31px/1.02 'Roboto Condensed', sans-serif; text-transform: uppercase;
+    letter-spacing: .005em;
+  }
+  .eh-l { display: inline; }
+  .eh-l-key { display: block; color: $eh-lime; }
+  .eh-line {
+    margin: 8px 0 0; color: rgba(255, 255, 255, .86); font: 400 15px/1.42 'Roboto', sans-serif;
+  }
+
+  // ---- the tag (phone: a compact horizontal strip) --------------------------------------------------
+  .eh-tagwrap { position: relative; margin: 14px 0 12px; }
+  .eh-string { display: none; }
+  .eh-tag {
+    position: relative; color: $eh-navy;
+    padding: 9px 12px 9px 46px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+    // the paper: chamfered corners at the grommet end (left on phones, top on desktop)
+    &::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: #fff;
+      clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    }
+    // a faint ruled-card texture on the paper
+    &::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: repeating-linear-gradient(rgba(33, 54, 69, 0) 0 23px, rgba(80, 197, 220, .08) 23px 24px);
+      clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    }
+  }
+  .eh-tag { isolation: isolate; }
+  // the grommet: lime ring, punched through to the background, the string tied through it
+  .eh-hole {
+    position: absolute; left: 13px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%;
+    background: $eh-ink; border: 4px solid $eh-lime;
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6), 0 0 0 1px rgba(33, 54, 69, .25);
+  }
+  .eh-hole::after {
+    // the string running out of the hole and off the left of the strip
+    content: ""; position: absolute; right: 50%; top: 50%; width: 60px; height: 3px; margin-top: -1.5px;
+    background: $eh-lime; border-radius: 2px; transform-origin: right center; transform: rotate(-18deg);
+  }
+  .eh-band {
+    display: flex; align-items: baseline; gap: 8px; margin: 0 0 3px;
+    font: 700 10px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .eh-band-main { color: $eh-navy; font-size: 12px; letter-spacing: .2em; }
+  .eh-band-sub { color: $eh-slate; }
+  .eh-fields { margin: 0; }
+  .eh-f {
+    display: flex; align-items: baseline; gap: 8px; padding: 2px 0 1px;
+    border-bottom: 1px dotted rgba(51, 81, 102, .45);
+  }
+  .eh-f dt {
+    flex: none; width: 64px; color: $eh-slate;
+    font: 700 9.5px/1.3 'Roboto Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .eh-f dd { margin: 0; color: $eh-navy; font: 700 12.5px/1.3 'Roboto Slab', serif; }
+  .eh-checks, .eh-stub { display: none; }
+
+  // the rubber stamp: lime ink, double rule, set at an angle, slightly uneven
+  .eh-stamp {
+    position: absolute; right: 8px; top: -9px; z-index: 2;
+    display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 6px;
+    color: $eh-lime; border: 4px double $eh-lime; border-radius: 4px;
+    font: 700 10px/1 'Roboto Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(255, 255, 255, .55);
+    transform: rotate(-9deg);
+    -webkit-mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, .72) 38%, #000 55%, rgba(0, 0, 0, .82) 82%, #000 100%);
+    mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, .72) 38%, #000 55%, rgba(0, 0, 0, .82) 82%, #000 100%);
+    animation: eh-stamp .45s cubic-bezier(.2, 1.6, .4, 1) .5s both;
+  }
+  .eh-stamp-big { font-size: 22px; letter-spacing: -.02em; }
+
+  // ---- actions -----------------------------------------------------------------------------------
+  .eh-actions { display: flex; gap: 8px; }
+  .eh-btn {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: .35em;
+    min-height: 48px; margin: 0; padding: 10px 10px; font-size: 17px; white-space: nowrap; text-align: center;
+  }
+  .eh-num { display: none; }
+  .eh-contact {
+    background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .eh-contact:hover, .eh-contact:focus { background: $eh-turq; color: #fff; box-shadow: inset 0 0 0 2px $eh-turq; }
+
+  // ---- the services, as an "also on file" index line ---------------------------------------------
+  .eh-index {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 16px; padding-top: 12px;
+    border-top: 1px dashed rgba(80, 197, 220, .35);
+    ul { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; list-style: none; }
+    a {
+      display: inline-block; padding: 8px 0; color: #fff; text-decoration: none;
+      font: 700 13px/1.2 'Roboto Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase;
+      border-bottom: 2px solid rgba(80, 197, 220, .5);
+    }
+    a:hover, a:focus { color: $eh-turq; border-bottom-color: $eh-lime; }
+  }
+  .eh-index-label {
+    color: $eh-turq; font: 400 11px/1 'Roboto Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  }
+
+  @media (max-width: 359px) {
+    .eh-title { font-size: 27px; }
+    .eh-f dt { width: 58px; }
+    .eh-f dd { font-size: 11.5px; }
+    .eh-btn { font-size: 15px; }
+  }
+
+  // ---- tablets and up: the tag hangs beside the headline -------------------------------------------
+  @media (min-width: 768px) {
+    .eh {
+      grid-template-columns: minmax(0, 1fr) 330px; column-gap: 40px; align-items: center;
+      grid-template-areas: "copy tag" "actions tag" "index tag";
+      grid-template-rows: auto auto 1fr;
+      padding: 40px 0 70px;
+    }
+    .eh-eyebrow { font-size: 14px; margin-bottom: 14px; }
+    .eh-src { display: inline; margin-left: 8px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .35); }
+    .eh-title { font-size: 52px; line-height: .98; }
+    .eh-l { display: block; }
+    .eh-line { margin-top: 18px; max-width: 520px; font-size: 18px; }
+    .eh-actions { margin-top: 26px; gap: 12px; align-self: start; }
+    .eh-btn { flex: 0 0 auto; padding: 12px 26px; font-size: 18px; }
+    .eh-num { display: inline; font-weight: 400; }
+    .eh-index { align-self: start; margin-top: 26px; }
+
+    // the tag: portrait, grommet at the top, string rising off the top of the hero
+    .eh-tagwrap {
+      grid-row: 1 / span 3; margin: 0; padding-top: 110px;
+      transform: rotate(4deg); transform-origin: 50% 0;
+      transition: transform .5s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    .eh-string {
+      display: block; position: absolute; left: 50%; top: -40px; width: 120px; height: 186px; margin-left: -60px;
+      overflow: visible;
+    }
+    .eh-tag {
+      padding: 64px 24px 0;
+      &::before, &::after { clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%, 0 34px); }
+      &::after { background: repeating-linear-gradient(rgba(33, 54, 69, 0) 0 31px, rgba(80, 197, 220, .08) 31px 32px); }
+    }
+    .eh-hole {
+      left: 50%; top: 18px; width: 30px; height: 30px; margin: 0 0 0 -15px; border-width: 6px;
+      &::after { display: none; }
+    }
+    .eh-band {
+      display: block; margin: 0 -24px 14px; padding: 9px 24px 8px; background: $eh-navy; color: #fff;
+    }
+    .eh-band-main { display: block; color: #fff; font-size: 26px; letter-spacing: .32em; line-height: 1; }
+    .eh-band-sub { display: block; margin-top: 4px; color: $eh-turq; font-size: 11px; letter-spacing: .24em; }
+    .eh-f {
+      display: block; padding: 9px 0 6px; border-bottom: 1px solid rgba(51, 81, 102, .35);
+    }
+    .eh-f dt { width: auto; font-size: 11px; letter-spacing: .14em; }
+    .eh-f dd { margin-top: 3px; font-size: 17px; line-height: 1.25; }
+    .eh-checks {
+      display: flex; gap: 22px; margin: 14px 0 18px; padding: 0; list-style: none;
+      li {
+        display: flex; align-items: center; gap: 8px; color: $eh-navy;
+        font: 700 13px/1 'Roboto Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase;
+      }
+    }
+    .eh-box {
+      position: relative; width: 18px; height: 18px; border: 2px solid $eh-navy; background: #fff;
+      &::after {
+        content: ""; position: absolute; left: 4px; top: -3px; width: 7px; height: 13px;
+        border: solid $eh-lime; border-width: 0 4px 4px 0; transform: rotate(40deg);
+      }
+    }
+    // the tear-off stub under a row of perforations
+    .eh-stub {
+      position: relative; display: block; margin: 0 -24px; padding: 16px 24px 16px;
+      font: 400 11px/1.45 'Roboto Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: $eh-slate;
+      background:
+        radial-gradient(circle, $eh-ink 0 3px, transparent 3.5px) 0 -5px / 14px 10px repeat-x,
+        rgba(33, 54, 69, .04);
+      border-top: 1px dashed rgba(51, 81, 102, .4);
+      span { display: block; }
+      span:first-child { color: $eh-navy; font-weight: 700; }
+    }
+    .eh-stamp {
+      top: auto; right: -14px; bottom: 82px; padding: 8px 14px 8px 10px; gap: 10px; border-width: 6px;
+      font-size: 15px; transform: rotate(-14deg); background: rgba(255, 255, 255, .35);
+    }
+    .eh-stamp-big { font-size: 44px; }
+  }
+
+  // straighten on hover, desktop pointers only
+  @media (min-width: 768px) and (hover: hover) {
+    .eh-tagwrap:hover { transform: rotate(0deg); }
+  }
+
+  @media (min-width: 992px) {
+    .eh { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 70px; padding: 50px 0 90px; }
+    .eh-title { font-size: 66px; }
+    .eh-line { font-size: 20px; }
+    .eh-tag { padding-left: 28px; padding-right: 28px; }
+    .eh-band, .eh-stub { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+    .eh-f dd { font-size: 19px; }
+  }
+  @media (min-width: 1200px) {
+    .eh { grid-template-columns: minmax(0, 1fr) 410px; column-gap: 100px; }
+    .eh-title { font-size: 80px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eh-stamp { animation: none; }
+    .eh-tagwrap { transition: none; }
+  }
+}
+
+@keyframes eh-stamp {
+  0% { opacity: 0; scale: 1.8; }
+  100% { opacity: 1; scale: 1; }
+}

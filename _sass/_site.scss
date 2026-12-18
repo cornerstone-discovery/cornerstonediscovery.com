@@ -396,15 +396,16 @@ details.faq {
 }
 
 // ---- home hero A/B test (_layouts/home.html, docs/HERO-TEST.md) ----
-// one of seven heroes shows: html[data-hero] is set in the <head> before first paint; without JavaScript, a.
+// one of eleven heroes shows: html[data-hero] is set in the <head> before first paint; without JavaScript, a.
 html[data-hero="a"] .hv:not(.hv-a), html[data-hero="b"] .hv:not(.hv-b), html[data-hero="c"] .hv:not(.hv-c),
 html[data-hero="d"] .hv:not(.hv-d), html[data-hero="e"] .hv:not(.hv-e), html[data-hero="f"] .hv:not(.hv-f),
-html[data-hero="g"] .hv:not(.hv-g),
+html[data-hero="g"] .hv:not(.hv-g), html[data-hero="h"] .hv:not(.hv-h), html[data-hero="i"] .hv:not(.hv-i),
+html[data-hero="j"] .hv:not(.hv-j), html[data-hero="k"] .hv:not(.hv-k),
 html:not([data-hero]) .hv:not(.hv-a) { display: none !important; }
 
 // a (the original): room under the button for the ribbon that overlaps the bottom of the hero. The ribbon's
 // folded ends reach past the container at tablet width, so the section clips them instead of scrolling sideways.
-// B to G each have their own partial, _sass/_hero-b.scss to _hero-g.scss.
+// B to K each have their own partial, _sass/_hero-b.scss to _hero-k.scss.
 .homeheadline { padding-bottom: 25px; }
 .home-hero-cta { padding-bottom: 28px; }
 .home-hero-cta a { margin: 0 6px 10px; }
