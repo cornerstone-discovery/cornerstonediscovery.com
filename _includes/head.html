@@ -55,20 +55,20 @@ Our Blog - Page {{ paginator.page }} of {{ paginator.total_pages }} | Cornerston
 <meta name="theme-color" content="#213645">
 {%- if page.layout == "home" %}
 {%- if jekyll.environment == "production" and site.url == site.canonical_url %}
-{%- comment -%} HOME HERO A/B TEST (docs/HERO-TEST.md), live site: pick this visitor's hero before first paint, at random the first time, then remembered (localStorage "csd-hero"). ?hero=a-k shows one without storing or reporting it. {%- endcomment %}
+{%- comment -%} HOME HERO A/B TEST (docs/HERO-TEST.md), live site: pick this visitor's hero before first paint, at random the first time, then remembered (localStorage "csd-hero"). ?hero=a-g shows one without storing or reporting it. {%- endcomment %}
 <script>(function () {
-  var key = 'csd-hero', ok = /^[a-k]$/, v = (new URLSearchParams(location.search).get('hero') || '').toLowerCase(), forced = ok.test(v);
+  var key = 'csd-hero', ok = /^[a-g]$/, v = (new URLSearchParams(location.search).get('hero') || '').toLowerCase(), forced = ok.test(v);
   if (!forced) {
     try { v = localStorage.getItem(key); } catch (e) { v = null; }
-    if (!ok.test(v || '')) { v = 'abcdefghijk'.charAt(Math.floor(Math.random() * 11)); try { localStorage.setItem(key, v); } catch (e) {} }
+    if (!ok.test(v || '')) { v = 'abcdefg'.charAt(Math.floor(Math.random() * 7)); try { localStorage.setItem(key, v); } catch (e) {} }
   }
   document.documentElement.setAttribute('data-hero', v);
   window.CSD_HERO = { variant: v, forced: forced };
 })();</script>
 {%- else %}
-{%- comment -%} HOME HERO A/B TEST, preview and local builds: nothing is random. The Hero switcher in the corner (_includes/hero-switcher.html) picks the variant; this shows ?hero=a-k, else the last one picked, else a, before first paint. {%- endcomment %}
+{%- comment -%} HOME HERO A/B TEST, preview and local builds: nothing is random. The Hero switcher in the corner (_includes/hero-switcher.html) picks the variant; this shows ?hero=a-g, else the last one picked, else a, before first paint. {%- endcomment %}
 <script>(function () {
-  var ok = /^[a-k]$/, v = (new URLSearchParams(location.search).get('hero') || '').toLowerCase();
+  var ok = /^[a-g]$/, v = (new URLSearchParams(location.search).get('hero') || '').toLowerCase();
   if (!ok.test(v)) { try { v = localStorage.getItem('csd-hero-preview'); } catch (e) { v = null; } }
   if (!ok.test(v || '')) { v = 'a'; }
   document.documentElement.setAttribute('data-hero', v);

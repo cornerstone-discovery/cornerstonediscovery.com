@@ -6,12 +6,12 @@ Home page. The bands (services, EDRM, Junto, testimonials, copy) mirror the live
 the original stylesheet renders them identically. As on live, the page's <h1> is the first heading of the copy.
 Ours: the "Awards & Recognition" section, the "Our Offices" band, and the hero A/B test.
 
-HERO A/B TEST (docs/HERO-TEST.md). All eleven heroes are in the page; a script in the <head> (_includes/head.html)
+HERO A/B TEST (docs/HERO-TEST.md). All seven heroes are in the page; a script in the <head> (_includes/head.html)
 picks one per visitor before first paint and sets html[data-hero], and the .hv rules in _sass/_site.scss hide the
 others (without JavaScript: a). Everything that belongs to some variants only carries .hv plus .hv-<letter>
-for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B to K
-are _includes/home-hero/b.html to k.html, each styled in its own _sass/_hero-<letter>.scss. The awards section
-shows in b to k (a carries the award in its ribbon).
+for each variant it shows in. A is the original (text in page.hero.a, ribbon and brag line under the hero); B to G
+are _includes/home-hero/b.html to g.html, each styled in its own _sass/_hero-<letter>.scss. The awards section
+shows in b to g (a carries the award in its ribbon).
 #services is on the cards rather than the section: the default layout gives the first section id="main".
 {%- endcomment -%}
 {%- assign hero = page.hero %}
@@ -31,10 +31,6 @@ shows in b to k (a carries the award in its ribbon).
       {% include home-hero/e.html %}
       {% include home-hero/f.html %}
       {% include home-hero/g.html %}
-      {% include home-hero/h.html %}
-      {% include home-hero/i.html %}
-      {% include home-hero/j.html %}
-      {% include home-hero/k.html %}
     </div>
   </div>
 </div>
@@ -79,7 +75,7 @@ shows in b to k (a carries the award in its ribbon).
 {% include components/edrm.html %}
 {% include components/junto.html %}
 {% include components/testimonials.html %}
-{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d hv-e hv-f hv-g hv-h hv-i hv-j hv-k" %}
+{% include components/awards.html awards=page.awards class="hv hv-b hv-c hv-d hv-e hv-f hv-g" %}
 {% include components/offices.html %}
 
 <section class="content home-copy">
